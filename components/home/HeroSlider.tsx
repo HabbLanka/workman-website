@@ -1,16 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import CoolSlideGallery from "@/components/lightswind/cool-slide-gallery";
 
 // The banners carry their own headline and logo, so the alt text repeats it.
 const slides = [
+  {
+    src: "/images/hero/trusted-platform.png",
+    alt: "WorkMan: Sri Lanka's trusted platform for skilled workers. Verified workmen, fast and reliable service across Sri Lanka.",
+  },
   {
     src: "/images/hero/trusted-hands.png",
     alt: "WorkMan: Trusted hands. Peace of mind. Verified professionals, safe and reliable, quality service.",
   },
   {
-    src: "/images/hero/skilled-solution.png",
+    src: "/images/hero/skilled-solution-v2.png",
     alt: "WorkMan: Every problem has a skilled solution. Plumbing, electrical, carpentry, painting, cleaning and mechanic services.",
   },
   {
@@ -21,73 +26,67 @@ const slides = [
     src: "/images/hero/real-skills.png",
     alt: "WorkMan: Real skills. Real people. Reliable work. Verified workmen, quick service, affordable price.",
   },
-  {
-    src: "/images/hero/trusted-platform.png",
-    alt: "WorkMan: Sri Lanka's trusted platform for skilled workers. Verified workmen, fast and reliable service across Sri Lanka.",
-  },
 ];
 
-const INTERVAL_MS = 6000;
+const RATIO = 1753 / 897;
+// glow padding and the controls below the front card
+const SURROUNDINGS = 100;
 
 export function HeroSlider() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const [cardWidth, setCardWidth] = useState(0);
 
+  // the gallery needs pixel sizes: fit the front card to the width and height
   useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const advance = window.setTimeout(
-      () => setIndex((i) => (i + 1) % slides.length),
-      INTERVAL_MS,
-    );
-    return () => window.clearTimeout(advance);
-  }, [index, paused]);
+    const element = ref.current;
+    if (!element) return;
+    const measure = () => {
+      const styles = getComputedStyle(element);
+      const zoom = parseFloat(styles.getPropertyValue("--zoom")) || 1;
+      const nav = parseFloat(styles.getPropertyValue("--nav-height")) || 0;
+      const width = element.clientWidth;
+      const maxHeight = Math.max(
+        180,
+        window.innerHeight / zoom - nav - SURROUNDINGS,
+      );
+      setCardWidth(
+        Math.round(
+          Math.min(width * (width < 640 ? 0.84 : 0.67), maxHeight * RATIO),
+        ),
+      );
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
 
   return (
-    <div
-      role="region"
-      aria-roledescription="carousel"
-      aria-label="WorkMan highlights"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
-      <div className="relative aspect-[1753/897] overflow-hidden">
-        {slides.map((slide, i) => (
+    <div ref={ref} className="overflow-hidden">
+      {cardWidth ? (
+        <CoolSlideGallery
+          slides={slides}
+          autoplayDelay={5} // seconds each banner stays in front
+          cardWidth={cardWidth}
+          cardHeight={Math.round(cardWidth / RATIO)}
+        />
+      ) : (
+        // shown until the screen has been measured
+        <div className="relative mx-auto mt-7 mb-[72px] aspect-[1753/897] w-[84%] sm:w-[67%]">
           <Image
-            key={slide.src}
-            src={slide.src}
-            alt={i === index ? slide.alt : ""}
-            aria-hidden={i !== index}
+            src={slides[0].src}
+            alt={slides[0].alt}
             fill
-            sizes="100vw"
+            sizes="(min-width: 1024px) 70vw, 90vw"
             quality={90}
-            preload={i === 0}
-            className={`object-cover transition-opacity duration-1000 ${i === index ? "opacity-100" : "opacity-0"}`}
+            preload
+            className="rounded-xl object-cover"
           />
-        ))}
-      </div>
-      <div
-        role="group"
-        aria-label="Choose slide"
-        className="mt-3 flex justify-center"
-      >
-        {slides.map((slide, i) => (
-          <button
-            key={slide.src}
-            type="button"
-            onClick={() => setIndex(i)}
-            aria-label={`Show slide ${i + 1} of ${slides.length}`}
-            aria-current={i === index}
-            className="group grid h-7 w-7 cursor-pointer place-items-center"
-          >
-            <span
-              className={`h-2 rounded-full transition-all ${i === index ? "w-6 bg-brand" : "w-2 bg-slate-300 group-hover:bg-slate-400"}`}
-            />
-          </button>
-        ))}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

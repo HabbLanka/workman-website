@@ -14,10 +14,21 @@
   --font-display: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
 }
 
-/* desktop renders at 90% of the design's pixel sizes */
+/* desktop renders at 90% of the design's pixel sizes;
+   the landing banner reads both variables to size itself */
+:root {
+  --zoom: 1;
+  --nav-height: 72px;
+}
+
 @media (width >= 64rem) {
+  :root {
+    --zoom: 0.9;
+    --nav-height: 88px;
+  }
+
   html {
-    zoom: 0.9;
+    zoom: var(--zoom);
   }
 }
 
@@ -47,6 +58,30 @@ body {
   }
   @media (width >= 80rem) {
     padding-inline: 2.75rem;
+  }
+}
+
+/* soft pulsing orange glow around the front banner of the landing gallery */
+.hero-glow {
+  box-shadow:
+    0 0 0 2px rgb(255 138 35 / 0.8),
+    0 0 14px 2px rgb(255 138 35 / 0.3),
+    0 0 34px 4px rgb(255 138 35 / 0.15);
+  animation: hero-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes hero-glow {
+  to {
+    box-shadow:
+      0 0 0 2px rgb(255 138 35 / 0.8),
+      0 0 20px 3px rgb(255 138 35 / 0.4),
+      0 0 46px 8px rgb(255 138 35 / 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow {
+    animation: none;
   }
 }
 

@@ -31,28 +31,28 @@ export const categories = [
   },
   {
     title: "Home Maintenance",
-    icon: icon("cat-hammer"),
+    icon: "/images/icons/cat-home.svg",
     href: "/services#handyman",
     description:
       "Routine structural assessments, roof insulation upkeep, waterproofing, and general domestic maintenance solutions.",
   },
   {
     title: "Cleaning",
-    icon: icon("cat-water"),
+    icon: "/images/icons/cat-cleaning.svg",
     href: "/services#cleaning",
     description:
       "Deep residential sanitization, move-in restoration, post-construction tidy-ups, and specialized upholstery hygiene.",
   },
   {
     title: "Gardening",
-    icon: icon("cat-plug"),
+    icon: "/images/icons/cat-garden.svg",
     href: "/contact?service=Gardening#inquiry",
     description:
       "Tropical landscaping, tree pruning, lawn rehabilitation, organic compost treatment, and seasonal garden landscaping.",
   },
   {
     title: "Handyman Services",
-    icon: icon("cat-paint"),
+    icon: "/images/icons/cat-handyman.svg",
     href: "/services#handyman",
     description:
       "Versatile small fix-ups, bracket mounting, lock replacements, wall drillings, and versatile day-to-day utility repairs.",

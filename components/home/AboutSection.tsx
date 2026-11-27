@@ -15,10 +15,11 @@ export function AboutSection({ showLink = true }: { showLink?: boolean }) {
       className="container-x pt-8 lg:pt-10"
     >
       <div className="reveal grid gap-4 lg:grid-cols-[568fr_767fr]">
-        <div className="relative aspect-[568/406] overflow-hidden rounded-xl lg:aspect-auto lg:min-h-[406px]">
+        {/* the photo keeps its own shape until the column is wide enough to crop */}
+        <div className="relative aspect-[3/2] overflow-hidden rounded-xl lg:self-center xl:aspect-auto xl:min-h-[406px] xl:self-stretch">
           <Image
-            src="/images/home/about-meeting.png"
-            alt="Colleagues planning work together around a meeting table"
+            src="/images/home/about-team.png"
+            alt="WorkMan team members in company shirts discussing work around a laptop"
             fill
             sizes="(min-width: 1440px) 568px, (min-width: 1024px) 42vw, 100vw"
             quality={90}
