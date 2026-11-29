@@ -18,7 +18,7 @@ const icons: Record<
     shape: (
       <>
         <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
-        <path d="M10 9v6l5.2-3z" fill="var(--color-brand)" />
+        <path d="M10 9v6l5.2-3z" fill="var(--color-night)" />
       </>
     ),
   },
@@ -50,7 +50,7 @@ const icons: Record<
 };
 
 const circle =
-  "grid size-[33px] place-items-center rounded-full bg-brand text-navy";
+  "grid size-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white";
 
 /** An icon only becomes clickable once its URL is set in lib/site.ts. */
 export function SocialLinks() {
@@ -64,7 +64,7 @@ export function SocialLinks() {
             viewBox="0 0 24 24"
             fill="currentColor"
             aria-hidden
-            className="size-6"
+            className="size-5"
           >
             {shape}
           </svg>
@@ -77,7 +77,7 @@ export function SocialLinks() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className={`${circle} transition hover:-translate-y-0.5 hover:bg-brand-hover`}
+                className={`${circle} transition hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-night`}
               >
                 {svg}
               </a>

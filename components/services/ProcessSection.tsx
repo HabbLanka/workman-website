@@ -1,74 +1,67 @@
-import Image from "next/image";
+import { CircleCheckBig, Handshake, Search } from "lucide-react";
+import { SectionHeading } from "@/components/common/SectionHeading";
 
 const steps = [
   {
     title: "Discover",
-    icon: "discover",
+    icon: Search,
     summary: "Explore services that match your needs.",
     detail:
-      "Browse confirmed capabilities across electrical, carpentry, maintenance, and trade solutions.",
+      "Browse confirmed skills across electrical, carpentry, maintenance and other trades.",
   },
   {
     title: "Connect",
-    icon: "connect",
+    icon: Handshake,
     summary: "Connect with skilled professionals.",
     detail:
-      "Engage certified local specialists whose credentials and standards meet WorkMan criteria.",
+      "Work with certified local specialists whose credentials meet WorkMan standards.",
   },
   {
     title: "Get It Done",
-    icon: "done",
+    icon: CircleCheckBig,
     summary: "Move forward with the service you need.",
     detail:
-      "Experience prompt resolution backed by professional integrity and dedicated service delivery.",
+      "Prompt, professional work backed by integrity and dedicated support.",
   },
 ];
 
 export function ProcessSection() {
   return (
-    <section aria-labelledby="process-heading" className="container-x pt-16">
-      <div className="mx-auto max-w-[640px] text-center">
-        <p className="text-[11px] font-bold tracking-wider text-brand uppercase">
-          Streamlined Flow
-        </p>
-        <h2
+    <section aria-labelledby="process-heading" className="bg-cream">
+      <div className="container-x py-20 lg:py-28 xl:px-14">
+        <SectionHeading
           id="process-heading"
-          className="mt-3 text-[28px] leading-[1.22] font-bold tracking-tight text-heading sm:text-4xl"
-        >
-          Simple Connections. Meaningful Results.
-        </h2>
-        <p className="mt-5 text-base leading-7 text-muted sm:text-lg">
-          Connecting verified skilled trades with household and commercial needs
-          through three deliberate steps.
-        </p>
-      </div>
-      <ol className="mt-11 grid gap-6 md:grid-cols-3 xl:gap-x-[101px] xl:px-[3px]">
-        {steps.map((step, i) => (
-          <li
-            key={step.title}
-            className="reveal min-h-[261px] rounded-xl border border-outline p-5 transition duration-200 hover:-translate-y-1 hover:border-brand hover:shadow-lg"
-          >
-            <div className="flex items-center justify-between xl:pr-5">
-              <span aria-hidden className="text-5xl font-extrabold text-slate-300">
-                0{i + 1}
+          align="center"
+          label="How It Works"
+          title="Simple connections. Meaningful results."
+          description="Connecting verified skilled trades with household and business needs in three steps."
+        />
+        <ol className="relative mt-14 grid gap-6 md:grid-cols-3">
+          <span
+            aria-hidden
+            className="absolute top-14 right-[16%] left-[16%] hidden border-t-2 border-dashed border-brand/30 md:block"
+          />
+          {steps.map(({ icon: Icon, ...step }, i) => (
+            <li
+              key={step.title}
+              className="reveal relative rounded-3xl bg-white p-8 text-center shadow-[0_16px_40px_-24px_rgb(20_18_16/0.3)]"
+            >
+              <span className="relative mx-auto grid size-20 place-items-center rounded-full bg-night ring-8 ring-cream">
+                <Icon aria-hidden strokeWidth={1.75} className="size-8 text-brand" />
+                <span
+                  aria-hidden
+                  className="absolute -top-1 -right-1 grid size-8 place-items-center rounded-full bg-brand font-display text-sm font-extrabold text-night"
+                >
+                  {i + 1}
+                </span>
               </span>
-              <Image
-                src={`/images/icons/${step.icon}.png`}
-                alt=""
-                width={45}
-                height={42}
-              />
-            </div>
-            <h3 className="mt-5 text-xl font-bold text-heading">{step.title}</h3>
-            <p className="mt-2.5 text-[15px] leading-6 font-medium text-ink">
-              {step.summary}
-            </p>
-            <p className="mt-4 text-[13px] leading-6 text-muted">
-              {step.detail}
-            </p>
-          </li>
-        ))}
-      </ol>
+              <h3 className="mt-6 text-2xl font-bold text-heading">{step.title}</h3>
+              <p className="mt-3 font-semibold text-ink">{step.summary}</p>
+              <p className="mt-3 text-[15px] leading-7 text-muted">{step.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

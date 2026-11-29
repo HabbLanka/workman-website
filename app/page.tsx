@@ -4,6 +4,7 @@ import { DownloadSection } from "@/components/home/DownloadSection";
 import { FAQ } from "@/components/home/FAQ";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
+import { AudienceSection } from "@/components/services/AudienceSection";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
@@ -13,9 +14,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <AboutSection />
       <Categories />
+      <AboutSection />
       <HowItWorks />
+      <AudienceSection />
       <DownloadSection />
       <FAQ />
     </>

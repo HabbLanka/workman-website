@@ -1,3 +1,4 @@
+import { ArrowRight, BadgeCheck, HardHat, Headset, Users } from "lucide-react";
 import Image from "next/image";
 import { ButtonLink } from "@/components/common/ButtonLink";
 import { InfoCards } from "@/components/common/InfoCards";
@@ -13,20 +14,20 @@ export const metadata = pageMetadata(
 
 const teams = [
   {
-    icon: "handyman",
-    title: "Trade Specialists",
+    icon: HardHat,
+    title: "Trade specialists",
     description:
       "Carpenters, plumbers, electricians, painters and more who bring practical skill to every job.",
   },
   {
-    icon: "certified",
-    title: "Verification & Standards",
+    icon: BadgeCheck,
+    title: "Verification & standards",
     description:
-      "Focused on trade credentials and consistent service benchmarks.",
+      "Checking trade credentials and keeping service standards consistent everywhere.",
   },
   {
-    icon: "connect",
-    title: "Customer & Provider Support",
+    icon: Headset,
+    title: "Customer & provider support",
     description:
       "Helping households, businesses and service providers connect smoothly.",
   },
@@ -37,48 +38,60 @@ export default function OurTeamPage() {
     <>
       <PageIntro
         label="Our Team"
-        title="The People Behind"
-        accent="Every Job Well Done."
+        title="The people behind"
+        accent="every job well done."
         description="WorkMan brings together skilled tradespeople and the teams that help them reach the customers who need them."
+        image="/images/home/hero-team.png"
+        position="50% 60%"
       />
-      <div className="container-x pt-10">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-[18px] shadow-xl lg:aspect-[1352/620]">
-          <Image
-            src="/images/home/hero-team.png"
-            alt="The WorkMan team of skilled professionals in a workshop"
-            fill
-            preload
-            sizes="(min-width: 1440px) 1352px, 100vw"
-            quality={90}
-            className="object-cover object-[50%_60%]"
+
+      <section aria-labelledby="teams-heading" className="container-x py-20 lg:py-28 xl:px-14">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="reveal relative aspect-[4/3] overflow-hidden rounded-[2rem]">
+            <Image
+              src="/images/home/hero-team.png"
+              alt="The WorkMan team of skilled professionals"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              quality={85}
+              className="object-cover object-[50%_60%]"
+            />
+          </div>
+          <SectionHeading
+            id="teams-heading"
+            label="How We Work"
+            title="Skills that work together."
+            description="Behind every booking is a team making sure the right person arrives, does great work and gets paid fairly."
           />
         </div>
-      </div>
-      <section aria-labelledby="teams-heading" className="container-x pt-16">
-        <SectionHeading
-          id="teams-heading"
-          tone="brand"
-          label="How We Work"
-          title="Skills That Work Together"
-        />
         <InfoCards items={teams} />
       </section>
+
       <section
         id="leadership"
         aria-labelledby="leadership-heading"
-        className="container-x py-16"
+        className="container-x pb-20 lg:pb-28 xl:px-14"
       >
-        <div className="rounded-3xl bg-surface px-5 py-12 text-center">
-          <SectionHeading
-            id="leadership-heading"
-            align="center"
-            tone="brand"
-            label="Leadership"
-            title="Leadership Profiles Coming Soon"
-            description="We will introduce our leadership team here shortly."
+        <div className="reveal relative isolate overflow-hidden rounded-[2rem] bg-night px-6 py-16 text-center sm:px-12">
+          <div
+            aria-hidden
+            className="absolute -top-32 left-1/2 -z-10 size-[460px] -translate-x-1/2 rounded-full bg-brand/20 blur-[120px]"
           />
-          <ButtonLink href="/contact#inquiry" className="mt-7">
-            Get in Touch
+          <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-brand text-night">
+            <Users aria-hidden className="size-7" />
+          </span>
+          <div className="mt-7">
+            <SectionHeading
+              id="leadership-heading"
+              align="center"
+              theme="dark"
+              label="Leadership"
+              title="Leadership profiles coming soon."
+              description="We will introduce our leadership team here shortly. Until then, we'd love to hear from you."
+            />
+          </div>
+          <ButtonLink href="/contact#inquiry" size="lg" className="mt-9">
+            Get in Touch <ArrowRight aria-hidden className="size-5" />
           </ButtonLink>
         </div>
       </section>

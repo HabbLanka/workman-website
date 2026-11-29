@@ -1,33 +1,58 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
+import { Eyebrow } from "./SectionHeading";
+
+/** Dark photo banner that opens every inner page. */
 export function PageIntro({
   label,
   title,
   accent,
   description,
+  image = "/images/home/hero-team.png",
+  position = "50% 40%",
+  children,
 }: {
   label: string;
   title: string;
   accent?: string;
   description: string;
+  image?: string;
+  position?: string;
+  children?: ReactNode;
 }) {
   return (
-    <section className="container-x pt-6 sm:pt-12">
-      <div className="rounded-lg bg-surface px-5 py-12 text-center shadow-[0_0_18px_rgb(15_23_42/0.07)] sm:px-10 sm:py-16">
-        <p className="inline-flex items-center gap-2 rounded-full border border-brand bg-brand/5 px-3 py-1.5 text-[11px] font-bold tracking-wide text-navy uppercase">
-          <span aria-hidden className="size-2 rounded-full bg-brand" />
-          {label}
-        </p>
-        <h1 className="mx-auto mt-6 max-w-3xl text-4xl leading-[1.12] font-extrabold tracking-tight text-balance text-heading sm:text-5xl">
-          {title}
-          {accent && (
-            <>
-              {" "}
-              <span className="block text-brand">{accent}</span>
-            </>
-          )}
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-ink sm:text-lg">
-          {description}
-        </p>
+    <section className="relative isolate overflow-hidden bg-night">
+      <Image
+        src={image}
+        alt=""
+        fill
+        preload
+        sizes="100vw"
+        quality={80}
+        className="-z-20 object-cover opacity-45"
+        style={{ objectPosition: position }}
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-linear-to-r from-night via-night/85 to-night/30"
+      />
+      <div className="container-x py-20 sm:py-24 lg:py-28 xl:px-14">
+        <div className="max-w-3xl">
+          <Eyebrow>{label}</Eyebrow>
+          <h1 className="mt-5 text-4xl leading-[1.08] font-extrabold text-balance text-white sm:text-5xl lg:text-6xl">
+            {title}
+            {accent && (
+              <>
+                {" "}
+                <span className="text-brand">{accent}</span>
+              </>
+            )}
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-7 text-white/75 sm:text-lg">
+            {description}
+          </p>
+          {children && <div className="mt-8">{children}</div>}
+        </div>
       </div>
     </section>
   );

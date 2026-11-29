@@ -1,26 +1,26 @@
-import Image from "next/image";
+import type { LucideIcon } from "lucide-react";
 
-export type InfoCard = { title: string; description: string; icon: string };
+export type InfoCard = { title: string; description: string; icon: LucideIcon };
 
 export function InfoCards({ items }: { items: InfoCard[] }) {
   return (
-    <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((item) => (
+    <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map(({ icon: Icon, ...item }, i) => (
         <li
           key={item.title}
-          className="reveal rounded-xl border border-line bg-white p-6 transition-shadow hover:shadow-lg"
+          className="reveal group relative overflow-hidden rounded-3xl border border-line bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_24px_50px_-20px_rgb(20_18_16/0.25)]"
         >
-          <Image
-            src={`/images/icons/${item.icon}.png`}
-            alt=""
-            width={45}
-            height={42}
-            className="h-[42px] w-[45px] object-contain"
-          />
-          <h3 className="mt-5 text-xl font-semibold text-heading">
-            {item.title}
-          </h3>
-          <p className="mt-3 text-[15px] leading-6 text-muted">
+          <span
+            aria-hidden
+            className="absolute top-6 right-7 font-display text-5xl font-extrabold text-line transition-colors group-hover:text-brand/20"
+          >
+            0{i + 1}
+          </span>
+          <span className="grid size-14 place-items-center rounded-2xl bg-brand/10">
+            <Icon aria-hidden strokeWidth={1.75} className="size-6 text-brand" />
+          </span>
+          <h3 className="mt-6 text-xl font-bold text-heading">{item.title}</h3>
+          <p className="mt-3 text-[15px] leading-7 text-muted">
             {item.description}
           </p>
         </li>

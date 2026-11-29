@@ -1,65 +1,84 @@
-import { ArrowRight, ShieldCheck } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight, BadgeCheck, ChevronDown, MapPin, Star } from "lucide-react";
 import { ButtonLink } from "@/components/common/ButtonLink";
+import { HeroVideo } from "./HeroVideo";
+
+const trust = [
+  { icon: BadgeCheck, label: "Verified workmen" },
+  { icon: MapPin, label: "Across Sri Lanka" },
+  { icon: Star, label: "NVQ-aligned standards" },
+];
 
 /**
- * Headline on the left, video on the right (stacked on phones). The video
- * has no audio track and is muted so browsers allow it to autoplay.
+ * Full-screen video behind a transparent navbar (the section pulls itself up
+ * by the navbar's height). Phones get a portrait crop so the video stays
+ * sharp. The clips have no audio track and are muted so browsers autoplay
+ * them. Heights divide by --zoom because desktop renders the page at 90%.
  */
 export function Hero() {
   return (
-    <section className="bg-radial from-brand/8 to-transparent to-70%">
-      <div className="container-x grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:py-20 xl:px-14">
-        <div className="text-center lg:text-left">
-          <p className="inline-flex items-center gap-2 rounded-full border border-brand bg-brand/5 px-3 py-1.5 text-[11px] font-bold tracking-wide text-navy uppercase">
-            <ShieldCheck aria-hidden className="size-4 text-brand" />
-            Verified workmen across Sri Lanka
-          </p>
-          <h1 className="mt-5 text-4xl leading-[1.1] font-extrabold tracking-tight text-balance text-heading sm:text-5xl xl:text-6xl">
-            Trusted hands.{" "}
-            <span className="block text-brand">Peace of mind.</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-lg text-base leading-7 text-ink sm:text-lg lg:mx-0">
-            Find skilled carpenters, plumbers, electricians, painters and
-            cleaners near you — checked, reliable and fairly priced.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-            <ButtonLink href="/services" className="min-h-12 px-6 text-base">
-              Explore Services <ArrowRight aria-hidden className="size-4" />
-            </ButtonLink>
-            <Link
-              href="/contact"
-              className="inline-flex min-h-12 items-center justify-center rounded-md border border-navy px-6 text-base font-semibold text-navy transition hover:bg-navy hover:text-white"
-            >
-              Get in Touch
-            </Link>
-          </div>
-        </div>
+    <section className="relative isolate -mt-(--nav-height) flex h-[calc(100svh/var(--zoom))] min-h-[600px] items-end overflow-hidden bg-night bg-[url(/videos/hero-poster-mobile.jpg)] bg-cover bg-center md:bg-[url(/videos/hero-poster.jpg)]">
+      <HeroVideo />
 
-        <div className="relative">
-          <div
-            aria-hidden
-            className="absolute -inset-3 -z-10 rounded-3xl bg-brand/15 blur-2xl"
-          />
-          <video
-            className="aspect-video w-full rounded-2xl bg-navy object-cover shadow-[0_20px_50px_rgb(15_23_42/0.25)]"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/videos/hero-poster.jpg"
-            aria-hidden
-          >
-            <source
-              src="/videos/hero-mobile.mp4"
-              type="video/mp4"
-              media="(max-width: 1023px)"
-            />
-            <source src="/videos/hero.mp4" type="video/mp4" />
-          </video>
+      {/* darkens the top for the navbar and the lower left for the text */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-linear-to-b from-night/75 from-0% via-transparent via-35% to-night/90"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-night/45 md:bg-transparent md:bg-linear-to-r md:from-night/80 md:via-night/25 md:to-transparent"
+      />
+
+      <div className="container-x w-full pb-12 sm:pb-28 xl:px-14">
+        <div className="max-w-3xl text-white">
+          <p className="flex items-center gap-3 text-[13px] font-medium text-white/85 sm:text-base">
+            <span aria-hidden className="h-0.5 w-6 rounded-full bg-brand sm:w-8" />
+            Skilled services across Sri Lanka
+          </p>
+          <h1 className="mt-4 text-[2.15rem] leading-[1.06] font-extrabold text-balance sm:mt-6 sm:text-6xl sm:leading-[1.02] lg:text-7xl">
+            Skilled hands for{" "}
+            <span className="text-brand">every home</span> in Sri Lanka.
+          </h1>
+          <p className="mt-4 max-w-xl text-[15px] leading-6 text-white/80 sm:mt-6 sm:text-lg sm:leading-7">
+            Book verified carpenters, plumbers, electricians, painters and
+            cleaners near you — trusted, on time and fairly priced.
+          </p>
+          <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-9 sm:flex sm:gap-3">
+            <ButtonLink
+              href="/services"
+              size="lg"
+              className="max-sm:min-h-12 max-sm:px-2 max-sm:text-sm whitespace-nowrap"
+            >
+              Explore Services{" "}
+              <ArrowRight aria-hidden className="hidden size-5 sm:block" />
+            </ButtonLink>
+            <ButtonLink
+              href="/contact?service=Become%20a%20service%20provider#inquiry"
+              size="lg"
+              variant="light"
+              className="max-sm:min-h-12 max-sm:px-2 max-sm:text-sm whitespace-nowrap"
+            >
+              Become a Workman
+            </ButtonLink>
+          </div>
+          <ul className="mt-10 hidden flex-wrap gap-x-7 gap-y-3 border-t border-white/15 pt-6 text-sm text-white/85 sm:flex">
+            {trust.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-2">
+                <Icon aria-hidden className="size-4 text-brand" />
+                {label}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
+
+      <a
+        href="#categories"
+        aria-label="Scroll to services"
+        className="absolute right-6 bottom-8 hidden size-12 place-items-center rounded-full border border-white/30 text-white transition hover:bg-white hover:text-night motion-safe:animate-bounce md:grid xl:right-14"
+      >
+        <ChevronDown aria-hidden className="size-5" />
+      </a>
     </section>
   );
 }

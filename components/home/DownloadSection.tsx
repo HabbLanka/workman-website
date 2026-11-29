@@ -1,46 +1,64 @@
+import { BellRing, CalendarCheck, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { StoreBadges } from "@/components/common/StoreBadges";
+
+const features = [
+  { icon: ShieldCheck, text: "Book only verified professionals" },
+  { icon: CalendarCheck, text: "Pick a time that suits you" },
+  { icon: BellRing, text: "Live updates on every job" },
+];
 
 export function DownloadSection() {
   return (
     <section
       id="download"
       aria-labelledby="download-heading"
-      className="container-x pt-[70px] xl:px-9"
+      className="container-x pb-20 lg:pb-28 xl:px-14"
     >
-      <div className="reveal grid items-center gap-10 rounded-3xl border border-outline bg-linear-to-r from-white from-55% to-[#d6e3f6] px-6 py-10 shadow-[0_14px_28px_rgb(15_23_42/0.12)] sm:px-10 md:grid-cols-[1fr_auto] lg:min-h-[365px] lg:px-16">
+      <div className="reveal relative isolate grid items-center gap-12 overflow-hidden rounded-[2rem] bg-linear-to-br from-brand to-[#ff6a00] px-6 py-14 text-night sm:px-12 lg:grid-cols-[1fr_auto] lg:px-16 lg:py-16">
+        <div
+          aria-hidden
+          className="absolute -right-24 -bottom-24 -z-10 size-96 rounded-full bg-white/25 blur-3xl"
+        />
         <div>
-          <p className="text-[11px] font-bold tracking-wider text-navy uppercase">
-            Join the Movement
+          <p className="flex items-center gap-3 text-xs font-bold tracking-[0.18em] uppercase">
+            <span aria-hidden className="h-0.5 w-8 rounded-full bg-night" />
+            Get the App
           </p>
           <h2
             id="download-heading"
-            className="mt-4 text-[28px] leading-tight font-bold tracking-tight text-balance text-heading sm:text-4xl"
+            className="mt-4 max-w-xl text-3xl leading-[1.1] font-extrabold text-balance sm:text-4xl lg:text-5xl"
           >
-            Let&apos;s Connect Skills with Opportunities.
+            Skilled help, one tap away.
           </h2>
-          <p className="mt-5 max-w-[780px] text-base leading-[1.65] text-muted sm:text-lg">
-            Whether you need skilled expertise or want to bring your trade to an
-            island-wide platform, Workman is building the future of local
-            services.
+          <p className="mt-5 max-w-xl text-base leading-7 text-night/80 sm:text-lg">
+            Whether you need skilled expertise or want to bring your trade to
+            an island-wide platform, the WorkMan app puts it in your pocket.
           </p>
-          <div className="mt-6">
+          <ul className="mt-8 grid gap-3 sm:grid-cols-3 sm:gap-4">
+            {features.map(({ icon: Icon, text }) => (
+              <li
+                key={text}
+                className="flex items-center gap-3 rounded-2xl bg-white/25 px-4 py-3 text-sm font-semibold backdrop-blur"
+              >
+                <Icon aria-hidden className="size-5 shrink-0" />
+                {text}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8">
             <StoreBadges />
           </div>
         </div>
-        <div className="relative justify-self-center md:mr-4 lg:mr-28">
-          <span
-            aria-hidden
-            className="absolute -right-8 bottom-0 h-5 w-24 rounded-full bg-black/40 blur-lg"
-          />
-          <div className="relative rounded-[22px] bg-[#1b1b1b] p-[5px] shadow-xl ring-1 ring-[#8d7a55]">
+        <div className="justify-self-center lg:mr-6">
+          <div className="rotate-3 rounded-[2.2rem] bg-night p-2 shadow-[0_40px_80px_-20px_rgb(20_18_16/0.6)] transition duration-500 hover:rotate-0">
             <Image
               src="/images/home/app-mockup.png"
               alt="WorkMan mobile app start screen"
-              width={122}
-              height={265}
+              width={150}
+              height={326}
               quality={90}
-              className="rounded-[17px]"
+              className="rounded-[1.8rem]"
             />
           </div>
         </div>

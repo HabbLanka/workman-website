@@ -1,71 +1,83 @@
-import { ArrowRight, CircleCheck } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight, CircleCheck, HardHat, House } from "lucide-react";
 import { ButtonLink } from "@/components/common/ButtonLink";
+import { SectionHeading } from "@/components/common/SectionHeading";
 
 const audiences = [
   {
     title: "For Customers",
-    icon: "customer",
+    icon: House,
     href: "/#download",
+    cta: "Get the App",
+    dark: false,
     description:
-      "Find the right skills for your everyday needs. WorkMan helps connect you with local service professionals.",
+      "Find the right skills for your everyday needs. WorkMan connects you with trusted local professionals.",
     benefits: [
       "Verified trade credentials and skills",
       "Punctual, professional household support",
-      "Consistent service benchmarks across regions",
+      "Consistent service standards across regions",
     ],
   },
   {
     title: "For Service Providers",
-    icon: "provider",
+    icon: HardHat,
     href: "/contact?service=Become%20a%20service%20provider#inquiry",
+    cta: "Join as a Workman",
+    dark: true,
     description:
-      "Put your skills to work, showcase your experience and discover new opportunities.",
+      "Put your skills to work, showcase your experience and discover new opportunities near you.",
     benefits: [
       "Direct exposure to homeowners and businesses",
-      "Recognition for proven artisanal competency",
-      "Supportive community and verified network status",
+      "Recognition for proven skills and experience",
+      "A supportive, verified professional network",
     ],
   },
 ];
 
 export function AudienceSection() {
   return (
-    <section aria-label="Who WorkMan is for" className="mt-16 bg-surface">
-      <div className="container-x grid gap-6 py-10 md:grid-cols-2 xl:gap-[37px] xl:px-14">
-        {audiences.map((audience) => (
+    <section aria-labelledby="audience-heading" className="container-x py-20 lg:py-28 xl:px-14">
+      <SectionHeading
+        id="audience-heading"
+        align="center"
+        label="Who It's For"
+        title="Built for both sides of the job."
+      />
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        {audiences.map(({ icon: Icon, ...audience }) => (
           <article
             key={audience.title}
-            className="reveal flex flex-col items-start rounded-[20px] bg-white p-5 pb-8 shadow-[0_2px_22px_rgb(15_23_42/0.1)] transition duration-200 hover:-translate-y-1 hover:shadow-xl"
+            className={`reveal flex flex-col items-start rounded-[2rem] p-8 sm:p-10 ${audience.dark ? "bg-night text-white" : "bg-cream"}`}
           >
-            <Image
-              src={`/images/icons/${audience.icon}.png`}
-              alt=""
-              width={48}
-              height={48}
-            />
-            <h2 className="mt-5 text-[28px] font-bold tracking-tight text-heading sm:text-4xl">
+            <span
+              className={`grid size-16 place-items-center rounded-2xl ${audience.dark ? "bg-brand" : "bg-white shadow-sm"}`}
+            >
+              <Icon
+                aria-hidden
+                strokeWidth={1.75}
+                className={`size-8 ${audience.dark ? "text-night" : "text-brand"}`}
+              />
+            </span>
+            <h3 className={`mt-7 text-3xl font-extrabold ${audience.dark ? "text-white" : "text-heading"}`}>
               {audience.title}
-            </h2>
-            <p className="mt-6 max-w-[600px] text-base leading-7 text-heading sm:text-lg">
+            </h3>
+            <p className={`mt-4 max-w-md text-base leading-7 sm:text-lg ${audience.dark ? "text-white/70" : "text-muted"}`}>
               {audience.description}
             </p>
-            <ul className="mt-5 mb-6 space-y-3">
+            <ul className="mt-7 mb-9 space-y-3">
               {audience.benefits.map((benefit) => (
-                <li
-                  key={benefit}
-                  className="flex items-start gap-3 text-[15px] leading-6 text-heading"
-                >
-                  <CircleCheck
-                    aria-hidden
-                    className="mt-1 size-4 shrink-0 text-brand"
-                  />
+                <li key={benefit} className="flex items-start gap-3 text-[15px] leading-6">
+                  <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
                   {benefit}
                 </li>
               ))}
             </ul>
-            <ButtonLink href={audience.href} size="lg" className="mt-auto">
-              Discover WorkMan <ArrowRight aria-hidden className="size-5" />
+            <ButtonLink
+              href={audience.href}
+              size="lg"
+              variant={audience.dark ? "primary" : "dark"}
+              className="mt-auto"
+            >
+              {audience.cta} <ArrowRight aria-hidden className="size-5" />
             </ButtonLink>
           </article>
         ))}

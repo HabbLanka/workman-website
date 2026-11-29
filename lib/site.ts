@@ -14,8 +14,18 @@ export const site = {
   address:
     "No. 217, Alankulai Road, Sandilipay, Jaffna 40000, Sri Lanka.",
   copyrightYear: 2025,
-  contactEmail: "",
+  contactEmail: "info@workman.lk",
   contactPhone: "",
+  /**
+   * Web3Forms access keys, one per inbox: each key delivers only to the email
+   * it was created with, so the form submits once to every key listed here.
+   * Keys are public by design; they can only post messages to that inbox.
+   * workman.habb@gmail.com forwards inquiries (subject "WorkMan inquiry")
+   * to tharulantharu@gmail.com and habblanka@gmail.com with Gmail filters.
+   */
+  web3formsKeys: [
+    "58c8c1f8-7c34-4602-9211-1b385f6004e8", // workman.habb@gmail.com
+  ],
   stores: { googlePlay: "", appStore: "" },
   socials: {
     facebook: "",

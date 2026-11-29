@@ -1,3 +1,4 @@
+import { Megaphone } from "lucide-react";
 import Image from "next/image";
 import { PageIntro } from "@/components/common/PageIntro";
 import { SectionHeading } from "@/components/common/SectionHeading";
@@ -39,42 +40,49 @@ export default function NewsPage() {
     <>
       <PageIntro
         label="News & Updates"
-        title="What’s Happening"
+        title="What's happening"
         accent="at WorkMan."
         description="Company announcements will be published here. In the meantime, explore our practical guides."
+        image="/images/services/team-meeting.jpg"
+        position="50% 30%"
       />
-      <section aria-labelledby="guides-heading" className="container-x pt-16">
+
+      <section aria-labelledby="guides-heading" className="container-x py-20 lg:py-28 xl:px-14">
+        <div className="reveal mb-14 flex flex-col items-start gap-4 rounded-3xl bg-cream p-6 sm:flex-row sm:items-center sm:p-8">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand text-night">
+            <Megaphone aria-hidden className="size-5" />
+          </span>
+          <p className="text-base leading-7 text-ink">
+            <strong className="text-heading">Announcements are on the way.</strong>{" "}
+            Launch news, new service areas and partner updates will appear here
+            first.
+          </p>
+        </div>
         <SectionHeading
           id="guides-heading"
-          tone="brand"
           label="Guides"
-          title="Get the Most from Skilled Services"
+          title="Get the most from skilled services."
         />
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {guides.map((guide) => (
-            <li
-              key={guide.title}
-              className="reveal rounded-xl bg-surface p-3 transition hover:-translate-y-1 hover:shadow-xl"
-            >
-              <article>
-                <div className="relative aspect-[399/230] overflow-hidden rounded-xl">
+            <li key={guide.title} className="reveal">
+              <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgb(20_18_16/0.3)]">
+                <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
                     src={guide.image}
                     alt={guide.alt}
                     fill
                     sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
+                  <p className="absolute top-4 left-4 rounded-full bg-white px-3 py-1 text-xs font-bold tracking-wide text-navy uppercase shadow">
+                    {guide.audience}
+                  </p>
                 </div>
-                <p className="mt-4 text-[11px] font-bold tracking-wider text-brand uppercase">
-                  {guide.audience}
-                </p>
-                <h3 className="mt-2 text-xl font-semibold text-heading">
-                  {guide.title}
-                </h3>
-                <p className="mt-2 pb-2 text-[15px] leading-6 text-ink">
-                  {guide.text}
-                </p>
+                <div className="p-7">
+                  <h3 className="text-xl font-bold text-heading">{guide.title}</h3>
+                  <p className="mt-3 text-[15px] leading-7 text-muted">{guide.text}</p>
+                </div>
               </article>
             </li>
           ))}
