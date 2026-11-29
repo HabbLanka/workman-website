@@ -15,6 +15,7 @@ export const site = {
     "Workman Services Lanka (Pvt) Ltd, Level 14, West Tower, World Trade Center, Echelon Square, Colombo 01, Sri Lanka.",
   copyrightYear: 2025,
   contactEmail: "",
+  contactPhone: "",
   stores: { googlePlay: "", appStore: "" },
   socials: {
     facebook: "",
@@ -55,8 +56,12 @@ export const footerColumns = [
     title: "Legal",
     links: [
       { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Terms of Service", href: "/terms-of-service" },
+      { label: "Terms & Conditions", href: "/terms-of-service" },
+      { label: "Refund Policy", href: "/refund-policy" },
       { label: "Safety Code", href: "/safety-code" },
     ],
   },
 ];
+
+/** Published policy pages, also listed in the sitemap. */
+export const legalLinks = ["/privacy-policy", "/terms-of-service", "/refund-policy"];

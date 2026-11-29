@@ -1,4 +1,4 @@
-import { LegalPage } from "@/components/common/LegalPage";
+import { PendingLegalPage } from "@/components/common/LegalPage";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = {
@@ -8,5 +8,5 @@ export const metadata = {
 };
 
 export default function SafetyCodePage() {
-  return <LegalPage title="Safety Code" />;
+  return <PendingLegalPage title="Safety Code" />;
 }

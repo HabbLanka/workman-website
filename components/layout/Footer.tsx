@@ -65,6 +65,9 @@ export function Footer() {
           <Link href="/privacy-policy" className="text-navy hover:text-brand">
             Privacy Policy
           </Link>
+          <Link href="/refund-policy" className="text-navy hover:text-brand">
+            Refund Policy
+          </Link>
           <p className="text-xs text-muted">{site.tagline}</p>
         </div>
       </div>

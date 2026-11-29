@@ -1,12 +1,9 @@
 import { LegalPage } from "@/components/common/LegalPage";
+import { privacyPolicy } from "@/lib/legal";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  ...pageMetadata("Privacy Policy", "The WorkMan Privacy Policy.", "/privacy-policy"),
-  // remove once the real document is published
-  robots: { index: false },
-};
+export const metadata = pageMetadata(privacyPolicy.title, privacyPolicy.summary, "/privacy-policy");
 
 export default function PrivacyPolicyPage() {
-  return <LegalPage title="Privacy Policy" />;
+  return <LegalPage doc={privacyPolicy} />;
 }
