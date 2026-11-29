@@ -4,7 +4,7 @@
  */
 export const site = {
   name: "WorkMan",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: "https://workman.lk",
   title: "WorkMan – Sri Lanka's On-Demand Skilled Services Platform",
   description:
     "Find trusted local skills and connect with verified service professionals across Sri Lanka with WorkMan.",
