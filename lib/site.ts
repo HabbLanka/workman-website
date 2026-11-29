@@ -10,9 +10,9 @@ export const site = {
     "Find trusted local skills and connect with verified service professionals across Sri Lanka with WorkMan.",
   tagline:
     "Engineered with hospitality and dignity for Sri Lankan craftspeople.",
-  legalName: "Workman Services Lanka (Pvt) Ltd",
+  legalName: "Workman Digital Solutions Lanka (Pvt) Ltd",
   address:
-    "Workman Services Lanka (Pvt) Ltd, Level 14, West Tower, World Trade Center, Echelon Square, Colombo 01, Sri Lanka.",
+    "No. 217, Alankulai Road, Sandilipay, Jaffna 40000, Sri Lanka.",
   copyrightYear: 2025,
   contactEmail: "",
   contactPhone: "",

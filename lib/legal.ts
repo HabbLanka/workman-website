@@ -12,7 +12,7 @@ export type LegalDocument = {
   sections: { heading: string; body: (string | string[])[] }[];
 };
 
-const company = "Workman Services Lanka (Pvt) Ltd";
+const company = "Workman Digital Solutions Lanka (Pvt) Ltd";
 const updated = "29 November 2026";
 
 export const privacyPolicy: LegalDocument = {
@@ -212,7 +212,7 @@ export const termsOfService: LegalDocument = {
     {
       heading: "Governing Law",
       body: [
-        "These Terms are governed by the laws of the Democratic Socialist Republic of Sri Lanka. Any disputes will be subject to the exclusive jurisdiction of the courts of Colombo, Sri Lanka.",
+        "These Terms are governed by the laws of the Democratic Socialist Republic of Sri Lanka. Any disputes will be subject to the exclusive jurisdiction of the courts of Sri Lanka.",
       ],
     },
   ],
