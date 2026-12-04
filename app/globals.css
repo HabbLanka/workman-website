@@ -1,23 +1,32 @@
+
 @import "tailwindcss";
 
 @theme inline {
+  /* Primary Colour - Orange */
   --color-brand: #ff8a23;
   --color-brand-hover: #f2780d;
-  --color-navy: #2b2520;
-  --color-heading: #1c1917;
-  --color-ink: #292524;
-  --color-muted: #78716c;
-  --color-line: #ebe6df;
-  --color-outline: #a8a29e;
-  --color-surface: #f7f3ee;
-  --color-cream: #fbf7f1;
-  --color-night: #141210;
+
+  /* Secondary Colour - White */
+  --color-surface: #ffffff;
+  --color-cream: #ffffff;
+
+  /* Third Colour - Navy Blue (Elements) */
+  --color-navy: #0b1f3a;
+  --color-heading: #0b1f3a;
+  --color-ink: #0b1f3a;
+  --color-night: #0b1f3a;
+
+  /* Supporting Colours */
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-outline: #94a3b8;
+
+  /* Fonts */
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
 }
 
-/* desktop renders at 90% of the design's pixel sizes;
-   the full-screen hero video reads both variables to size itself */
+/* Desktop zoom and navigation height */
 :root {
   --zoom: 1;
   --nav-height: 72px;
@@ -34,28 +43,33 @@
   }
 }
 
+/* Main page colours */
 body {
-  background: #fff;
+  background: var(--color-surface);
   color: var(--color-ink);
 }
 
+/* Headings */
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
+  color: var(--color-heading);
 }
 
+/* Focus indicator */
 :focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 3px;
 }
 
-/* anchored sections must clear the sticky navbar */
+/* Anchored sections must clear the sticky navbar */
 [id] {
   scroll-margin-top: 100px;
 }
 
+/* Container utility */
 @utility container-x {
   width: 100%;
   max-width: 1440px;
@@ -65,11 +79,13 @@ h3 {
   @media (width >= 40rem) {
     padding-inline: 1.5rem;
   }
+
   @media (width >= 80rem) {
     padding-inline: 2.75rem;
   }
 }
 
+/* Scroll reveal animation */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -84,6 +100,7 @@ h3 {
   }
 }
 
+/* Accessibility: reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -93,6 +110,7 @@ h3 {
   }
 }
 
+/* Reveal animation */
 @keyframes reveal {
   from {
     opacity: 0;
