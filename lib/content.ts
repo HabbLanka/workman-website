@@ -1,3 +1,4 @@
+
 import {
   Droplets,
   Hammer,
@@ -14,6 +15,7 @@ export const categories = [
   {
     title: "Carpentry",
     icon: Hammer,
+    image: "/images/services/carpentry.jpg",
     href: "/services#carpentry",
     description:
       "Bespoke cabinetry, wood restorations, structural fitting, and precision architectural joinery.",
@@ -21,6 +23,7 @@ export const categories = [
   {
     title: "Plumbing",
     icon: Droplets,
+    image: "/images/services/plumbing.jpg",
     href: "/services#plumbing",
     description:
       "Leak detection, pipe retrofitting, sanitary installation, and residential pressure system troubleshooting by certified technicians.",
@@ -28,6 +31,7 @@ export const categories = [
   {
     title: "Electrical Services",
     icon: Zap,
+    image: "/images/services/electrical.jpg",
     href: "/services#electrical",
     description:
       "Complete wiring overhauls, breaker inspections, surge solutions, and appliance circuitry installations meeting safety protocols.",
@@ -35,6 +39,7 @@ export const categories = [
   {
     title: "Painting",
     icon: PaintRoller,
+    image: "/images/services/painting.jpg",
     href: "/services#painting",
     description:
       "Interior aesthetic coatings, weather-resistant exterior protective finishes, surface prep, and detail trim finishing.",
@@ -42,6 +47,7 @@ export const categories = [
   {
     title: "Home Maintenance",
     icon: House,
+    image: "/images/services/home-maintenance.jpg",
     href: "/services#handyman",
     description:
       "Routine structural assessments, roof insulation upkeep, waterproofing, and general domestic maintenance solutions.",
@@ -49,6 +55,7 @@ export const categories = [
   {
     title: "Cleaning",
     icon: SprayCan,
+    image: "/images/services/cleaning.jpg",
     href: "/services#cleaning",
     description:
       "Deep residential sanitization, move-in restoration, post-construction tidy-ups, and specialized upholstery hygiene.",
@@ -56,6 +63,7 @@ export const categories = [
   {
     title: "Gardening",
     icon: Sprout,
+    image: "/images/services/gardening.jpg",
     href: "/contact?service=Gardening#inquiry",
     description:
       "Tropical landscaping, tree pruning, lawn rehabilitation, organic compost treatment, and seasonal garden landscaping.",
@@ -63,6 +71,7 @@ export const categories = [
   {
     title: "Handyman Services",
     icon: Wrench,
+    image: "/images/services/handyman.jpg",
     href: "/services#handyman",
     description:
       "Versatile small fix-ups, bracket mounting, lock replacements, wall drillings, and versatile day-to-day utility repairs.",
@@ -105,7 +114,7 @@ export const services: Service[] = [
       "Electrical installations, fittings and general electrical assistance.",
     tag: "Certified Safe",
     image: "/images/services/electrical.jpg",
-    imageAlt: "Two technicians in hard hats clasping hands on site",
+    imageAlt: "Electrical plug with a lightning symbol",
     icon: Zap,
   },
   {
@@ -114,7 +123,7 @@ export const services: Service[] = [
     description: "Water fittings, pipe repairs and everyday plumbing work.",
     tag: "Utility Grade",
     image: "/images/services/plumbing.jpg",
-    imageAlt: "Plumber pressing a pipe fitting on a water manifold",
+    imageAlt: "Plumber working with water pipe fittings",
     icon: Droplets,
   },
   {
@@ -123,7 +132,7 @@ export const services: Service[] = [
     description: "Interior painting, surface finishing and related work.",
     tag: "Surface Finishing",
     image: "/images/services/painting.jpg",
-    imageAlt: "Painter rolling a warm colour onto an interior wall",
+    imageAlt: "Painter rolling paint onto an interior wall",
     icon: PaintRoller,
   },
   {
@@ -132,7 +141,7 @@ export const services: Service[] = [
     description: "Cleaning assistance and general property maintenance.",
     tag: "Sanitation Care",
     image: "/images/services/cleaning.jpg",
-    imageAlt: "Technician servicing a wall-mounted air conditioner",
+    imageAlt: "Cleaning service illustration",
     icon: SprayCan,
   },
 ];
