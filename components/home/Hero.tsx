@@ -1,11 +1,11 @@
-import { ArrowRight, BadgeCheck, ChevronDown, MapPin, Star } from "lucide-react";
+import { ArrowRight, Award, ChevronDown, MapPin, ShieldCheck } from "lucide-react";
 import { ButtonLink } from "@/components/common/ButtonLink";
 import { HeroVideo } from "./HeroVideo";
 
 const trust = [
-  { icon: BadgeCheck, label: "Verified workmen" },
+  { icon: ShieldCheck, label: "Verified workmen" },
   { icon: MapPin, label: "Across Sri Lanka" },
-  { icon: Star, label: "NVQ-aligned standards" },
+  { icon: Award, label: "NVQ-aligned standards" },
 ];
 
 /**
@@ -31,15 +31,15 @@ export function Hero() {
 
       <div className="container-x w-full pb-12 sm:pb-28 xl:px-14">
         <div className="max-w-3xl text-white">
-          <p className="flex items-center gap-3 text-[13px] font-medium text-white/85 sm:text-base">
+          <p className="flex items-center gap-3 text-[13px] font-medium text-white sm:text-base">
             <span aria-hidden className="h-0.5 w-6 rounded-full bg-brand sm:w-8" />
             Skilled services across Sri Lanka
           </p>
-          <h1 className="mt-4 text-[2.15rem] leading-[1.06] font-extrabold text-balance sm:mt-6 sm:text-6xl sm:leading-[1.02] lg:text-7xl">
+          <h1 className="mt-4 text-[2.15rem] leading-[1.06] font-extrabold text-balance text-white sm:mt-6 sm:text-6xl sm:leading-[1.02] lg:text-7xl">
             Skilled hands for{" "}
             <span className="text-brand">every home</span> in Sri Lanka.
           </h1>
-          <p className="mt-4 max-w-xl text-[15px] leading-6 text-white/80 sm:mt-6 sm:text-lg sm:leading-7">
+          <p className="mt-4 max-w-xl text-[15px] leading-6 text-white sm:mt-6 sm:text-lg sm:leading-7">
             Book verified carpenters, plumbers, electricians, painters and
             cleaners near you — trusted, on time and fairly priced.
           </p>
@@ -50,7 +50,7 @@ export function Hero() {
               className="max-sm:min-h-12 max-sm:px-2 max-sm:text-sm whitespace-nowrap"
             >
               Explore Services{" "}
-              <ArrowRight aria-hidden className="hidden size-5 sm:block" />
+              <ArrowRight aria-hidden strokeWidth={2} className="hidden size-5 sm:block" />
             </ButtonLink>
             <ButtonLink
               href="/contact?service=Become%20a%20service%20provider#inquiry"
@@ -61,10 +61,10 @@ export function Hero() {
               Become a Workman
             </ButtonLink>
           </div>
-          <ul className="mt-10 hidden flex-wrap gap-x-7 gap-y-3 border-t border-white/15 pt-6 text-sm text-white/85 sm:flex">
+          <ul className="mt-10 hidden flex-wrap gap-x-7 gap-y-3 border-t border-white/25 pt-6 text-sm text-white sm:flex">
             {trust.map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-2">
-                <Icon aria-hidden className="size-4 text-brand" />
+                <Icon aria-hidden strokeWidth={2} className="size-4 shrink-0 text-brand" />
                 {label}
               </li>
             ))}
@@ -77,7 +77,7 @@ export function Hero() {
         aria-label="Scroll to services"
         className="absolute right-6 bottom-8 hidden size-12 place-items-center rounded-full border border-white/30 text-white transition hover:bg-white hover:text-night motion-safe:animate-bounce md:grid xl:right-14"
       >
-        <ChevronDown aria-hidden className="size-5" />
+        <ChevronDown aria-hidden strokeWidth={2} className="size-5" />
       </a>
     </section>
   );

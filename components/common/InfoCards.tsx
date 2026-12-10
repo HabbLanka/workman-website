@@ -8,7 +8,7 @@ export function InfoCards({ items }: { items: InfoCard[] }) {
       {items.map(({ icon: Icon, ...item }, i) => (
         <li
           key={item.title}
-          className="reveal group relative overflow-hidden rounded-3xl border border-line bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_24px_50px_-20px_rgb(20_18_16/0.25)]"
+          className="reveal group relative overflow-hidden rounded-3xl border border-line bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_24px_50px_-20px_rgb(11_27_48/0.25)]"
         >
           <span
             aria-hidden

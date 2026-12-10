@@ -4,8 +4,8 @@ import {
   Hammer,
   House,
   type LucideIcon,
-  PaintRoller,
-  SprayCan,
+  Paintbrush,
+  Sparkles,
   Sprout,
   Wrench,
   Zap,
@@ -38,7 +38,7 @@ export const categories = [
   },
   {
     title: "Painting",
-    icon: PaintRoller,
+    icon: Paintbrush,
     image: "/images/services/painting.jpg",
     href: "/services#painting",
     description:
@@ -47,14 +47,14 @@ export const categories = [
   {
     title: "Home Maintenance",
     icon: House,
-    image: "/images/services/home-maintenance.jpg",
+    image: "/images/services/home-maintenance-icon.svg",
     href: "/services#handyman",
     description:
       "Routine structural assessments, roof insulation upkeep, waterproofing, and general domestic maintenance solutions.",
   },
   {
     title: "Cleaning",
-    icon: SprayCan,
+    icon: Sparkles,
     image: "/images/services/cleaning.jpg",
     href: "/services#cleaning",
     description:
@@ -63,7 +63,7 @@ export const categories = [
   {
     title: "Gardening",
     icon: Sprout,
-    image: "/images/services/gardening.jpg",
+    image: "/images/services/gardening-icon.jpg",
     href: "/contact?service=Gardening#inquiry",
     description:
       "Tropical landscaping, tree pruning, lawn rehabilitation, organic compost treatment, and seasonal garden landscaping.",
@@ -71,7 +71,7 @@ export const categories = [
   {
     title: "Handyman Services",
     icon: Wrench,
-    image: "/images/services/handyman.jpg",
+    image: "/images/services/handyman-icon.jpg",
     href: "/services#handyman",
     description:
       "Versatile small fix-ups, bracket mounting, lock replacements, wall drillings, and versatile day-to-day utility repairs.",
@@ -133,7 +133,7 @@ export const services: Service[] = [
     tag: "Surface Finishing",
     image: "/images/services/painting.jpg",
     imageAlt: "Painter rolling paint onto an interior wall",
-    icon: PaintRoller,
+    icon: Paintbrush,
   },
   {
     id: "cleaning",
@@ -142,7 +142,7 @@ export const services: Service[] = [
     tag: "Sanitation Care",
     image: "/images/services/cleaning.jpg",
     imageAlt: "Cleaning service illustration",
-    icon: SprayCan,
+    icon: Sparkles,
   },
 ];
 

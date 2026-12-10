@@ -35,8 +35,8 @@ export function Navbar() {
             aria-current={active ? "page" : undefined}
             className={`relative block font-semibold transition-colors ${
               mobile
-                ? `rounded-xl px-4 py-3.5 text-lg ${active ? "bg-white/10 text-brand" : "text-white hover:bg-white/5"}`
-                : `px-3.5 py-2 text-[15px] xl:px-4 ${active ? "text-brand" : "text-white/85 hover:text-white"}`
+                ? `rounded-xl px-4 py-3.5 text-lg ${active ? "bg-white/10 text-brand" : "text-white hover:bg-white/5 hover:text-brand"}`
+                : `px-3.5 py-2 text-[15px] xl:px-4 ${active ? "text-brand" : "text-white hover:text-brand"}`
             }`}
           >
             {label}
@@ -55,8 +55,8 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
         overVideo
-          ? "bg-transparent"
-          : "bg-night/95 shadow-[0_8px_30px_rgb(0_0_0/0.18)] backdrop-blur-lg"
+          ? "bg-night/90 backdrop-blur-md"
+          : "bg-night/95 shadow-[0_8px_30px_rgb(11_27_48/0.25)] backdrop-blur-lg"
       }`}
       onKeyDown={(event) => event.key === "Escape" && close()}
     >
@@ -78,7 +78,7 @@ export function Navbar() {
         <ul className="hidden items-center lg:flex">{links(false)}</ul>
 
         <ButtonLink href="/contact" className="max-lg:!hidden">
-          Get in Touch <ArrowRight aria-hidden className="size-4" />
+          Get in Touch <ArrowRight aria-hidden strokeWidth={2} className="size-4" />
         </ButtonLink>
 
         <button
@@ -87,9 +87,9 @@ export function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="grid size-11 cursor-pointer place-items-center rounded-full border border-white/20 text-white hover:bg-white/10 lg:hidden"
+          className="grid size-11 cursor-pointer place-items-center rounded-full border border-white/25 text-white hover:bg-white/10 lg:hidden"
         >
-          {open ? <X aria-hidden /> : <Menu aria-hidden />}
+          {open ? <X aria-hidden strokeWidth={2} className="size-5" /> : <Menu aria-hidden strokeWidth={2} className="size-5" />}
         </button>
       </nav>
 

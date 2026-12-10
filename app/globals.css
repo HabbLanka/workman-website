@@ -3,21 +3,21 @@
 
 @theme inline {
   /* Primary Colour - Orange */
-  --color-brand: #ff8a23;
-  --color-brand-hover: #f2780d;
+  --color-brand: #ff8c00;
+  --color-brand-hover: #e67e00;
 
-  /* Secondary Colour - White */
+  /* Secondary Colour - White & Light Grey */
   --color-surface: #ffffff;
-  --color-cream: #ffffff;
+  --color-cream: #f5f5f5;
 
-  /* Third Colour - Navy Blue (Elements) */
-  --color-navy: #0b1f3a;
-  --color-heading: #0b1f3a;
-  --color-ink: #0b1f3a;
-  --color-night: #0b1f3a;
+  /* Navy Blue & Dark Navy */
+  --color-navy: #142b46;
+  --color-heading: #142b46;
+  --color-ink: #142b46;
+  --color-night: #0b1b30;
 
   /* Supporting Colours */
-  --color-muted: #64748b;
+  --color-muted: #475569;
   --color-line: #e2e8f0;
   --color-outline: #94a3b8;
 
@@ -43,30 +43,32 @@
   }
 }
 
-/* Main page colours */
-body {
-  background: var(--color-surface);
-  color: var(--color-ink);
-}
+@layer base {
+  /* Main page colours */
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
 
-/* Headings */
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  color: var(--color-heading);
-}
+  /* Headings (layered so utility classes like text-white take precedence) */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--color-heading);
+  }
 
-/* Focus indicator */
-:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 3px;
-}
+  /* Focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
 
-/* Anchored sections must clear the sticky navbar */
-[id] {
-  scroll-margin-top: 100px;
+  /* Anchored sections must clear the sticky navbar */
+  [id] {
+    scroll-margin-top: 100px;
+  }
 }
 
 /* Container utility */

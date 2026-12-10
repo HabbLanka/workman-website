@@ -29,7 +29,7 @@ export function FAQ() {
             return (
               <div
                 key={faq.question}
-                className={`overflow-hidden rounded-2xl border bg-white transition-colors ${expanded ? "border-brand/50 shadow-[0_16px_40px_-20px_rgb(20_18_16/0.25)]" : "border-line"}`}
+                className={`overflow-hidden rounded-2xl border bg-white transition-colors ${expanded ? "border-brand/50 shadow-[0_16px_40px_-20px_rgb(11_27_48/0.25)]" : "border-line"}`}
               >
                 <h3>
                   <button

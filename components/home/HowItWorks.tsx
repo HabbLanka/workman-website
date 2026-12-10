@@ -73,7 +73,7 @@ export function HowItWorks() {
               </div>
               <div className="flex flex-1 flex-col p-7">
                 <h3 className="text-2xl font-bold text-white">{step.title}</h3>
-                <p className="mt-3 mb-6 text-[15px] leading-7 text-white/70">
+                <p className="mt-3 mb-6 text-[15px] leading-7 text-white/80">
                   {step.description}
                 </p>
                 <p className="mt-auto flex items-center gap-2 text-sm font-semibold text-brand">

@@ -14,7 +14,7 @@ const variants = {
   dark: "bg-navy text-white hover:bg-night hover:shadow-lg hover:shadow-navy/30",
   /** white outline, for dark backgrounds and over video */
   light:
-    "border border-white/50 bg-white/5 text-white backdrop-blur hover:border-white hover:bg-white hover:text-night",
+    "border border-white bg-transparent text-white backdrop-blur hover:bg-white hover:text-night",
   /** navy outline, for light backgrounds */
   outline:
     "border border-navy/30 text-navy hover:border-navy hover:bg-navy hover:text-white",

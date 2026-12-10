@@ -25,7 +25,7 @@ export function TeamBanner() {
           >
             Built on respect, mastery and shared success.
           </h2>
-          <p className="mt-6 text-base leading-7 text-white/75 sm:text-lg">
+          <p className="mt-6 text-base leading-7 text-white/85 sm:text-lg">
             WorkMan lifts Sri Lanka&apos;s skilled workforce with a structured
             framework where quality craft gets the recognition and customers it
             deserves.

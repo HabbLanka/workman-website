@@ -34,13 +34,13 @@ export function Footer() {
                 quality={95}
               />
             </Link>
-            <p className="mt-5 text-[15px] leading-7 text-white/65">
+            <p className="mt-5 text-[15px] leading-7 text-white/80">
               Sri Lanka&apos;s nationwide verified skilled services
               marketplace — turning essential manual work into recognised,
               dignified professions.
             </p>
-            <address className="mt-6 flex items-start gap-3 text-sm leading-6 text-white/65 not-italic">
-              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+            <address className="mt-6 flex items-start gap-3 text-sm leading-6 text-white/80 not-italic">
+              <MapPin aria-hidden strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-brand" />
               <span>{site.address}</span>
             </address>
             <div className="mt-7">
@@ -59,7 +59,7 @@ export function Footer() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="inline-block py-1.5 text-[15px] text-white/70 transition-colors hover:text-white"
+                        className="inline-block py-1.5 text-[15px] text-white/80 transition-colors hover:text-white"
                       >
                         {link.label}
                       </Link>
@@ -71,7 +71,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/10 py-7 text-sm text-white/50 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 border-t border-white/15 py-7 text-sm text-white/70 md:flex-row md:items-center md:justify-between">
           <p>
             © {site.copyrightYear} {site.legalName}. All rights reserved.
           </p>

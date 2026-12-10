@@ -23,7 +23,7 @@ export function FinalCTA() {
           Every skill has a place.{" "}
           <span className="text-brand">Every need has a solution.</span>
         </h2>
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg">
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/80 sm:text-lg">
           Whether you need skilled help at home or want to bring your trade to
           an island-wide platform, WorkMan is building the future of local
           services.

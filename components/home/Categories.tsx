@@ -1,6 +1,6 @@
 
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/common/ButtonLink";
 import { SectionHeading } from "@/components/common/SectionHeading";
@@ -35,22 +35,24 @@ export function Categories() {
           <li key={category.title} className="reveal">
             <Link
               href={category.href}
-              className="group relative flex h-full flex-col rounded-3xl border border-line bg-white p-5 transition duration-300 sm:p-7 hover:-translate-y-1 hover:border-transparent hover:bg-night hover:shadow-[0_24px_50px_-20px_rgb(20_18_16/0.3)]"
+              className="group relative flex h-full flex-col rounded-3xl border border-line bg-cream p-5 transition duration-300 sm:p-7 hover:-translate-y-1 hover:border-transparent hover:bg-night hover:shadow-[0_24px_50px_-20px_rgb(11_27_48/0.35)]"
             >
-              {/* Service Image */}
-              <span className="relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-2xl bg-brand/10 transition-colors group-hover:bg-brand">
+              {/* 3D Service Icon */}
+              <span className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-xs sm:size-20">
                 <Image
                   src={category.image}
-                  alt={category.title}
+                  alt=""
                   fill
-                  sizes="56px"
-                  className="object-contain p-1"
+                  sizes="80px"
+                  unoptimized={category.image.endsWith(".svg")}
+                  className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
                 />
               </span>
 
               {/* Arrow Icon */}
               <ArrowUpRight
                 aria-hidden
+                strokeWidth={1.75}
                 className="absolute top-5 right-5 size-5 text-muted transition group-hover:rotate-45 group-hover:text-brand sm:top-7 sm:right-7"
               />
 
@@ -60,7 +62,7 @@ export function Categories() {
               </h3>
 
               {/* Service Description */}
-              <p className="mt-3 hidden text-[15px] leading-6 text-muted transition-colors group-hover:text-white/70 sm:block">
+              <p className="mt-3 hidden text-[15px] leading-6 text-muted transition-colors group-hover:text-white/80 sm:block">
                 {category.description}
               </p>
             </Link>

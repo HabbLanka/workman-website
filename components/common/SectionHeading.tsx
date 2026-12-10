@@ -31,7 +31,7 @@ export function SectionHeading({
       </h2>
       {description && (
         <p
-          className={`mt-5 text-base leading-7 sm:text-lg ${dark ? "text-white/70" : "text-muted"}`}
+          className={`mt-5 text-base leading-7 sm:text-lg ${dark ? "text-white/80" : "text-muted"}`}
         >
           {description}
         </p>

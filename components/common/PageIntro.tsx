@@ -48,7 +48,7 @@ export function PageIntro({
               </>
             )}
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-white/75 sm:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-7 text-white/85 sm:text-lg">
             {description}
           </p>
           {children && <div className="mt-8">{children}</div>}

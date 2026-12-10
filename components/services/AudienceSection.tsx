@@ -60,7 +60,7 @@ export function AudienceSection() {
             <h3 className={`mt-7 text-3xl font-extrabold ${audience.dark ? "text-white" : "text-heading"}`}>
               {audience.title}
             </h3>
-            <p className={`mt-4 max-w-md text-base leading-7 sm:text-lg ${audience.dark ? "text-white/70" : "text-muted"}`}>
+            <p className={`mt-4 max-w-md text-base leading-7 sm:text-lg ${audience.dark ? "text-white/80" : "text-muted"}`}>
               {audience.description}
             </p>
             <ul className="mt-7 mb-9 space-y-3">

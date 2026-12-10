@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   applicationName: site.name,
 };
 
-export const viewport: Viewport = { themeColor: "#141210" };
+export const viewport: Viewport = { themeColor: "#0B1B30" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       >
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-heading"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-night"
         >
           Skip to content
         </a>

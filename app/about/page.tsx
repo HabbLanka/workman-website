@@ -1,4 +1,4 @@
-import { Handshake, MapPinned, ShieldCheck } from "lucide-react";
+import { Handshake, MapPin, ShieldCheck } from "lucide-react";
 import { InfoCards } from "@/components/common/InfoCards";
 import { PageIntro } from "@/components/common/PageIntro";
 import { SectionHeading } from "@/components/common/SectionHeading";
@@ -26,7 +26,7 @@ const values = [
       "Clear coordination between customers and specialists, with transparency about the work.",
   },
   {
-    icon: MapPinned,
+    icon: MapPin,
     title: "Opportunity island-wide",
     description:
       "Digital visibility for tradespeople in urban and regional communities across Sri Lanka.",

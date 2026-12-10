@@ -1,10 +1,10 @@
-import { ArrowRight, BadgeCheck, MapPinned, ShieldCheck } from "lucide-react";
+import { ArrowRight, Award, MapPin, ShieldCheck } from "lucide-react";
 import { ButtonLink } from "@/components/common/ButtonLink";
 import { PageIntro } from "@/components/common/PageIntro";
 
 const trust = [
-  { icon: BadgeCheck, title: "Certified standards", text: "Vetted trade quality" },
-  { icon: MapPinned, title: "Island-wide reach", text: "Urban and regional" },
+  { icon: Award, title: "Certified standards", text: "Vetted trade quality" },
+  { icon: MapPin, title: "Island-wide reach", text: "Urban and regional" },
   { icon: ShieldCheck, title: "Direct accountability", text: "Transparent work" },
 ];
 
@@ -19,18 +19,18 @@ export function ServiceHero() {
       position="50% 55%"
     >
       <ButtonLink href="#portfolio" size="lg">
-        Browse services <ArrowRight aria-hidden className="size-5" />
+        Browse services <ArrowRight aria-hidden strokeWidth={2} className="size-5" />
       </ButtonLink>
       <ul className="mt-10 grid gap-3 sm:grid-cols-3">
         {trust.map(({ icon: Icon, title, text }) => (
           <li
             key={title}
-            className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur"
+            className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur"
           >
-            <Icon aria-hidden className="size-6 shrink-0 text-brand" />
+            <Icon aria-hidden strokeWidth={1.75} className="size-6 shrink-0 text-brand" />
             <p className="text-sm leading-5">
               <strong className="block text-white">{title}</strong>
-              <span className="text-white/60">{text}</span>
+              <span className="text-white/80">{text}</span>
             </p>
           </li>
         ))}
