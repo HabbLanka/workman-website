@@ -44,7 +44,7 @@ export function ProcessSection() {
           {steps.map(({ icon: Icon, ...step }, i) => (
             <li
               key={step.title}
-              className="reveal relative rounded-3xl bg-white p-8 text-center shadow-[0_16px_40px_-24px_rgb(20_18_16/0.3)]"
+              className="reveal relative rounded-3xl bg-white p-8 text-center shadow-[0_16px_40px_-24px_rgb(11_27_48/0.3)]"
             >
               <span className="relative mx-auto grid size-20 place-items-center rounded-full bg-night ring-8 ring-cream">
                 <Icon aria-hidden strokeWidth={1.75} className="size-8 text-brand" />

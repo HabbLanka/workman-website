@@ -26,8 +26,8 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
         image="/images/services/team-meeting.jpg"
         position="50% 30%"
       >
-        <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/75">
-          <FileText aria-hidden className="size-4 text-brand" />
+        <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-white">
+          <FileText aria-hidden strokeWidth={1.75} className="size-4 text-brand" />
           Last updated {doc.updated}
         </p>
       </PageIntro>
@@ -113,7 +113,7 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
               Contact Us
             </h2>
             <div className="mt-5 rounded-3xl bg-night p-7 text-white sm:p-8">
-              <p className="text-white/75">
+              <p className="text-white/85">
                 Questions about this policy? Contact {site.legalName}:
               </p>
               <address className="mt-4 leading-7 not-italic">

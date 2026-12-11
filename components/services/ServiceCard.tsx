@@ -9,7 +9,7 @@ export function ServiceCard({ service }: { service: Service }) {
   return (
     <article
       id={service.id}
-      className="reveal group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition duration-300 target:ring-2 target:ring-brand hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgb(20_18_16/0.3)]"
+      className="reveal group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition duration-300 target:ring-2 target:ring-brand hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgb(11_27_48/0.3)]"
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image

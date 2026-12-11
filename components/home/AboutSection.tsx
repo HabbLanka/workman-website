@@ -34,7 +34,7 @@ export function AboutSection({ showLink = true }: { showLink?: boolean }) {
             <p className="font-display text-4xl font-extrabold text-brand">
               100%
             </p>
-            <p className="mt-1 text-sm text-white/75">Verified professionals</p>
+            <p className="mt-1 text-sm text-white/85">Verified professionals</p>
           </div>
         </div>
 

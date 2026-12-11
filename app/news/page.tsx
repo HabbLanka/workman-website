@@ -66,7 +66,7 @@ export default function NewsPage() {
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {guides.map((guide) => (
             <li key={guide.title} className="reveal">
-              <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgb(20_18_16/0.3)]">
+              <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgb(11_27_48/0.3)]">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
                     src={guide.image}

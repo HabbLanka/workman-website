@@ -40,7 +40,7 @@ export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
-  { label: "Our Team", href: "/our-team" },
+  
   { label: "News", href: "/news" },
   { label: "Contact", href: "/contact" },
 ];

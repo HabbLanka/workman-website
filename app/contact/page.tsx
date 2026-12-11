@@ -58,10 +58,10 @@ export default function ContactPage() {
             aria-hidden
             className="absolute -right-24 -bottom-24 -z-10 size-80 rounded-full bg-brand/20 blur-[100px]"
           />
-          <h2 id="office-heading" className="text-3xl font-extrabold">
+          <h2 id="office-heading" className="text-3xl font-extrabold text-white">
             Get in touch
           </h2>
-          <p className="mt-3 text-white/65">
+          <p className="mt-3 text-white/80">
             Questions about a service or joining as a workman? We&apos;re here
             to help.
           </p>
@@ -69,10 +69,10 @@ export default function ContactPage() {
             {details.map(({ icon: Icon, label, value, href }) => (
               <li key={label} className="flex gap-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 text-brand">
-                  <Icon aria-hidden className="size-5" />
+                  <Icon aria-hidden strokeWidth={1.75} className="size-5" />
                 </span>
                 <div className="text-[15px] leading-6">
-                  <p className="text-xs font-bold tracking-[0.16em] text-white/50 uppercase">
+                  <p className="text-xs font-bold tracking-[0.16em] text-white/70 uppercase">
                     {label}
                   </p>
                   {href ? (
@@ -80,14 +80,14 @@ export default function ContactPage() {
                       {value}
                     </a>
                   ) : (
-                    <p className="mt-1 text-white/90">{value}</p>
+                    <p className="mt-1 text-white">{value}</p>
                   )}
                 </div>
               </li>
             ))}
           </ul>
-          <div className="mt-10 border-t border-white/10 pt-8">
-            <p className="mb-4 text-xs font-bold tracking-[0.16em] text-white/50 uppercase">
+          <div className="mt-10 border-t border-white/15 pt-8">
+            <p className="mb-4 text-xs font-bold tracking-[0.16em] text-white/70 uppercase">
               Follow us
             </p>
             <SocialLinks />

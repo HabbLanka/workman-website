@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0B1B30" stop-opacity="0.16" />
+      <stop offset="70%" stop-color="#0B1B30" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0B1B30" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="wallFront" x1="120" y1="190" x2="320" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#EEF2F7" />
+      <stop offset="100%" stop-color="#D7E0EB" />
+    </linearGradient>
+    <linearGradient id="wallSide" x1="300" y1="210" x2="395" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCE4EE" />
+      <stop offset="100%" stop-color="#B9C7D8" />
+    </linearGradient>
+    <linearGradient id="roofGrad" x1="115" y1="100" x2="380" y2="255" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFA93A" />
+      <stop offset="50%" stop-color="#FF8C00" />
+      <stop offset="100%" stop-color="#D96800" />
+    </linearGradient>
+    <linearGradient id="doorGrad" x1="185" y1="285" x2="245" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3D63" />
+      <stop offset="100%" stop-color="#0B1B30" />
+    </linearGradient>
+    <linearGradient id="chrome" x1="290" y1="190" x2="430" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="45%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#7B8BA1" />
+    </linearGradient>
+    <linearGradient id="orangeGrip" x1="330" y1="280" x2="405" y2="385" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFA633" />
+      <stop offset="100%" stop-color="#D96B00" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFFFF" />
+  <ellipse cx="256" cy="412" rx="168" ry="28" fill="url(#shadow)" />
+
+  <!-- Chimney -->
+  <rect x="295" y="122" width="38" height="68" rx="10" fill="#142B46" />
+  <rect x="291" y="116" width="46" height="16" rx="7" fill="#1E3D63" />
+
+  <!-- House Body -->
+  <path d="M126 226L238 144L350 226V374C350 388.359 338.359 400 324 400H152C137.641 400 126 388.359 126 374V226Z" fill="url(#wallFront)" />
+  <path d="M318 202L384 226V370C384 385.464 371.464 398 356 398H318V202Z" fill="url(#wallSide)" opacity="0.55" />
+
+  <!-- Roof -->
+  <path d="M96 234C88.5 239.6 78 237.8 72.8 230C67.8 222.5 69.8 212.4 77.2 207.2L224.2 103.8C232.6 97.9 243.8 97.9 252.2 103.8L399.2 207.2C406.6 212.4 408.6 222.5 403.6 230C398.4 237.8 387.9 239.6 380.4 234L238.2 133.2L96 234Z" fill="url(#roofGrad)" />
+  <path d="M100 224L234 128.5C236.5 126.7 239.9 126.7 242.4 128.5L376 224" stroke="#FFD08A" stroke-width="5" stroke-linecap="round" opacity="0.65" />
+
+  <!-- Door & Window -->
+  <rect x="174" y="294" width="66" height="106" rx="18" fill="url(#doorGrad)" />
+  <circle cx="225" cy="349" r="5.5" fill="#FF8C00" />
+  <rect x="262" y="252" width="54" height="54" rx="14" fill="#142B46" />
+  <rect x="269" y="259" width="40" height="40" rx="9" fill="#FFF3E0" />
+  <path d="M289 259V299M269 279H309" stroke="#142B46" stroke-width="4" />
+
+  <!-- 3D Wrench in foreground -->
+  <g transform="rotate(-32 356 320)">
+    <path d="M332 230C313 219 306 196 315 176C322 161 337 152 353 153L343 177C341 182 343 188 348 190L360 195C365 197 371 195 373 190L383 166C395 178 399 197 391 213C382 232 360 241 340 234V372C340 385.255 350.745 396 364 396C377.255 396 388 385.255 388 372V234" fill="url(#chrome)" stroke="#94A3B8" stroke-width="2" />
+    <rect x="336" y="226" width="40" height="170" rx="20" fill="url(#chrome)" />
+    <rect x="342" y="272" width="28" height="92" rx="14" fill="url(#orangeGrip)" />
+    <circle cx="364" cy="382" r="9" fill="#FFFFFF" />
+  </g>
+</svg>
