@@ -1,9 +1,9 @@
 import { Handshake, MapPin, ShieldCheck } from "lucide-react";
-import { InfoCards } from "@/components/common/InfoCards";
+import { ClosingBanner } from "@/components/common/ClosingBanner";
 import { PageIntro } from "@/components/common/PageIntro";
+import { PointList } from "@/components/common/PointList";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { AboutSection } from "@/components/home/AboutSection";
-import { FinalCTA } from "@/components/services/FinalCTA";
+import { About } from "@/components/home/About";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
@@ -52,54 +52,36 @@ export default function AboutPage() {
   return (
     <>
       <PageIntro
-        label="About WorkMan"
-        title="Dignity for skilled work."
-        accent="Confidence for every home."
+        title="Dignity for skilled work, confidence for every home"
         description="We are building a platform that turns essential manual work into recognised, formal professions through verification, technology and trust."
-        image="/images/home/about-meeting.png"
+        image="/images/film/town.jpg"
+        alt="A Sri Lankan coastal town at dusk, with glowing routes linking homes to workmen"
+        position="64% 50%"
       />
-      <AboutSection showLink={false} />
+      <div className="pt-[clamp(5rem,10vw,9rem)]">
+        <About showLink={false} />
+      </div>
 
-      <section aria-labelledby="story-heading" className="container-x py-20 lg:py-28 xl:px-14">
-        <div className="grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
-          <SectionHeading
-            id="story-heading"
-            label="Our Story"
-            title="Why we started WorkMan."
-          />
-          <ol className="space-y-5">
-            {milestones.map((item, i) => (
-              <li
-                key={item.title}
-                className="reveal flex gap-6 rounded-3xl border border-line p-7"
-              >
-                <span className="font-display text-4xl font-extrabold text-brand">
-                  0{i + 1}
-                </span>
-                <div>
-                  <h3 className="text-xl font-bold text-heading">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-7 text-muted">{item.text}</p>
-                </div>
+      <section aria-labelledby="story-heading" className="panel on-dark bg-ink text-white">
+        <div className="container-x section-y">
+          <SectionHeading id="story-heading" title="Why we started WorkMan" />
+          <ol className="mt-16 grid gap-10 md:grid-cols-3">
+            {milestones.map((item) => (
+              <li key={item.title} className="border-t border-white/25 pt-6">
+                <h3 className="text-3xl text-brand">{item.title}</h3>
+                <p className="mt-3 text-lg leading-8 text-white/85">{item.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section aria-labelledby="values-heading" className="bg-cream">
-        <div className="container-x py-20 lg:py-28 xl:px-14">
-          <SectionHeading
-            id="values-heading"
-            label="What Guides Us"
-            title="Our commitments."
-          />
-          <InfoCards items={values} />
-        </div>
+      <section aria-labelledby="values-heading" className="container-x section-y">
+        <SectionHeading id="values-heading" title="What we promise" />
+        <PointList items={values} />
       </section>
 
-      <div className="pt-20 lg:pt-28">
-        <FinalCTA />
-      </div>
+      <ClosingBanner />
     </>
   );
 }

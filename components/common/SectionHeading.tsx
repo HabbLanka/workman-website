@@ -1,59 +1,28 @@
 import type { ReactNode } from "react";
-type Props = {
-  id: string;
-  label: string;
-  title: string;
-  description?: string;
-  align?: "left" | "center";
-  /** "dark" for headings on navy backgrounds */
-  theme?: "light" | "dark";
-};
 
-/** Eyebrow label, display heading and optional intro used by every section. */
+/** Large title on the left, supporting text (and optional action) on the right. */
 export function SectionHeading({
   id,
-  label,
   title,
   description,
-  align = "left",
-  theme = "light",
-}: Props) {
-  const center = align === "center";
-  const dark = theme === "dark";
-  return (
-    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <Eyebrow center={center}>{label}</Eyebrow>
-      <h2
-        id={id}
-        className={`mt-4 text-3xl leading-[1.1] font-extrabold text-balance sm:text-4xl lg:text-[44px] ${dark ? "text-white" : "text-heading"}`}
-      >
-        {title}
-      </h2>
-      {description && (
-        <p
-          className={`mt-5 text-base leading-7 sm:text-lg ${dark ? "text-white/80" : "text-muted"}`}
-        >
-          {description}
-        </p>
-      )}
-    </div>
-  );
-}
-
-export function Eyebrow({
   children,
-  center = false,
 }: {
-  children: ReactNode;
-  center?: boolean;
+  id: string;
+  title: string;
+  description?: string;
+  children?: ReactNode;
 }) {
   return (
-    <p
-      className={`flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-brand uppercase ${center ? "justify-center" : ""}`}
-    >
-      <span aria-hidden className="h-0.5 w-8 rounded-full bg-brand" />
-      {children}
-      {center && <span aria-hidden className="h-0.5 w-8 rounded-full bg-brand" />}
-    </p>
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+      <h2 id={id} className="title-lg max-w-3xl">
+        {title}
+      </h2>
+      {(description || children) && (
+        <div>
+          {description && <p className="max-w-md text-lg leading-7 opacity-80">{description}</p>}
+          {children && <div className="mt-6">{children}</div>}
+        </div>
+      )}
+    </div>
   );
 }

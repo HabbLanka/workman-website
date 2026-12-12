@@ -2,7 +2,6 @@
 import {
   Droplets,
   Hammer,
-  House,
   type LucideIcon,
   Paintbrush,
   Sparkles,
@@ -11,80 +10,15 @@ import {
   Zap,
 } from "lucide-react";
 
-export const categories = [
-  {
-    title: "Carpentry",
-    icon: Hammer,
-    image: "/images/services/carpentry.jpg",
-    href: "/services#carpentry",
-    description:
-      "Bespoke cabinetry, wood restorations, structural fitting, and precision architectural joinery.",
-  },
-  {
-    title: "Plumbing",
-    icon: Droplets,
-    image: "/images/services/plumbing.jpg",
-    href: "/services#plumbing",
-    description:
-      "Leak detection, pipe retrofitting, sanitary installation, and residential pressure system troubleshooting by certified technicians.",
-  },
-  {
-    title: "Electrical Services",
-    icon: Zap,
-    image: "/images/services/electrical.jpg",
-    href: "/services#electrical",
-    description:
-      "Complete wiring overhauls, breaker inspections, surge solutions, and appliance circuitry installations meeting safety protocols.",
-  },
-  {
-    title: "Painting",
-    icon: Paintbrush,
-    image: "/images/services/painting.jpg",
-    href: "/services#painting",
-    description:
-      "Interior aesthetic coatings, weather-resistant exterior protective finishes, surface prep, and detail trim finishing.",
-  },
-  {
-    title: "Home Maintenance",
-    icon: House,
-    image: "/images/services/home-maintenance-icon.svg",
-    href: "/services#handyman",
-    description:
-      "Routine structural assessments, roof insulation upkeep, waterproofing, and general domestic maintenance solutions.",
-  },
-  {
-    title: "Cleaning",
-    icon: Sparkles,
-    image: "/images/services/cleaning.jpg",
-    href: "/services#cleaning",
-    description:
-      "Deep residential sanitization, move-in restoration, post-construction tidy-ups, and specialized upholstery hygiene.",
-  },
-  {
-    title: "Gardening",
-    icon: Sprout,
-    image: "/images/services/gardening-icon.jpg",
-    href: "/contact?service=Gardening#inquiry",
-    description:
-      "Tropical landscaping, tree pruning, lawn rehabilitation, organic compost treatment, and seasonal garden landscaping.",
-  },
-  {
-    title: "Handyman Services",
-    icon: Wrench,
-    image: "/images/services/handyman-icon.jpg",
-    href: "/services#handyman",
-    description:
-      "Versatile small fix-ups, bracket mounting, lock replacements, wall drillings, and versatile day-to-day utility repairs.",
-  },
-];
-
 export type Service = {
   id: string;
   title: string;
+  /** label for compact pickers */
+  short: string;
   description: string;
-  tag: string;
   image: string;
-  imageAlt: string;
+  /** flat colour behind the illustration */
+  tint: string;
   icon: LucideIcon;
 };
 
@@ -92,65 +26,85 @@ export const services: Service[] = [
   {
     id: "handyman",
     title: "Home Repairs & Handyman",
-    description: "Everyday home maintenance and repair assistance.",
-    tag: "Tier 1 Essential",
-    image: "/images/services/handyman.jpg",
-    imageAlt: "Handyman beside a board of neatly arranged repair tools",
+    short: "Repairs",
+    description:
+      "Small fix-ups, bracket mounting, lock replacements, wall drilling, waterproofing and everyday home maintenance.",
+    image: "/images/services/handyman-icon.jpg",
+    tint: "bg-sky",
     icon: Wrench,
   },
   {
     id: "carpentry",
     title: "Carpentry",
-    description: "Furniture repairs, installations and woodworking.",
-    tag: "Craft & Joinery",
+    short: "Carpentry",
+    description:
+      "Furniture repairs, cabinetry, structural fitting, wood restoration and joinery.",
     image: "/images/services/carpentry.jpg",
-    imageAlt: "Carpenter planing a timber board in a workshop",
+    tint: "bg-peach",
     icon: Hammer,
   },
   {
     id: "electrical",
     title: "Electrical Services",
+    short: "Electrical",
     description:
-      "Electrical installations, fittings and general electrical assistance.",
-    tag: "Certified Safe",
+      "Wiring, breaker inspections, light and fan fittings, and appliance circuits.",
     image: "/images/services/electrical.jpg",
-    imageAlt: "Electrical plug with a lightning symbol",
+    tint: "bg-butter",
     icon: Zap,
   },
   {
     id: "plumbing",
     title: "Plumbing",
-    description: "Water fittings, pipe repairs and everyday plumbing work.",
-    tag: "Utility Grade",
+    short: "Plumbing",
+    description:
+      "Leak detection, pipe repairs, water fittings and sanitary installation.",
     image: "/images/services/plumbing.jpg",
-    imageAlt: "Plumber working with water pipe fittings",
+    tint: "bg-sky",
     icon: Droplets,
   },
   {
     id: "painting",
     title: "Painting",
-    description: "Interior painting, surface finishing and related work.",
-    tag: "Surface Finishing",
+    short: "Painting",
+    description:
+      "Interior walls, weather-resistant exteriors, surface preparation and trim.",
     image: "/images/services/painting.jpg",
-    imageAlt: "Painter rolling paint onto an interior wall",
+    tint: "bg-peach",
     icon: Paintbrush,
   },
   {
     id: "cleaning",
     title: "Cleaning & Maintenance",
-    description: "Cleaning assistance and general property maintenance.",
-    tag: "Sanitation Care",
+    short: "Cleaning",
+    description:
+      "Deep cleaning, move-in and post-construction tidy-ups, and upholstery care.",
     image: "/images/services/cleaning.jpg",
-    imageAlt: "Cleaning service illustration",
+    tint: "bg-butter",
     icon: Sparkles,
   },
+  {
+    id: "gardening",
+    title: "Gardening",
+    short: "Gardening",
+    description:
+      "Landscaping, tree pruning, lawn care, composting and seasonal garden work.",
+    image: "/images/services/gardening-icon.jpg",
+    tint: "bg-leaf",
+    icon: Sprout,
+  },
 ];
+
+/** Opens the contact form with the topic already chosen. */
+export const inquiryHref = (topic: string) =>
+  `/contact?service=${encodeURIComponent(topic)}#inquiry`;
+
+export const PROVIDER_TOPIC = "Become a service provider";
 
 export const inquiryTopics = [
   "General inquiry",
   ...services.map((service) => service.title),
-  "Gardening",
-  "Become a service provider",
+  PROVIDER_TOPIC,
 ];
 
 export const faqs = [

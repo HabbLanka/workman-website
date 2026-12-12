@@ -8,7 +8,7 @@ import { inquiryTopics } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const field =
-  "mt-2 w-full rounded-xl border border-line bg-cream/60 px-4 py-3.5 text-[15px] font-normal text-ink transition focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/15";
+  "mt-2 w-full rounded-2xl border border-transparent bg-mist px-5 py-4 text-base font-normal text-ink transition-colors hover:border-ink focus:border-ink focus:outline-none focus:bg-white focus:ring-4 focus:ring-brand/30";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -66,20 +66,20 @@ export function ContactForm({
 
   if (status === "sent") {
     return (
-      <div role="status" className="rounded-3xl bg-cream p-8 text-center">
-        <span className="mx-auto grid size-14 place-items-center rounded-full bg-brand text-night">
-          <CircleCheck aria-hidden className="size-7" />
+      <div role="status" className="rounded-[1.75rem] bg-leaf p-8">
+        <span className="block">
+          <CircleCheck aria-hidden className="size-12" />
         </span>
-        <h3 className="mt-5 text-2xl font-extrabold text-heading">
-          Thank you — your inquiry is on its way.
+        <h3 className="mt-5 text-3xl">
+          Thank you. Your inquiry is on its way.
         </h3>
-        <p className="mt-3 text-muted">
+        <p className="mt-3 text-lg">
           Our team will get back to you as soon as possible.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className={`${buttonClass("md", "outline")} mt-6 cursor-pointer`}
+          className={`${buttonClass("md")} mt-6 cursor-pointer`}
         >
           Send another inquiry
         </button>
@@ -100,35 +100,35 @@ export function ContactForm({
         className="hidden"
         aria-hidden
       />
-      <label className="text-sm font-semibold text-heading">
+      <label className="text-base font-medium">
         Full name
-        <input name="name" required autoComplete="name" className={field} />
+        <input id="inquiry-name" name="name" required autoComplete="name" className={field} />
       </label>
-      <label className="text-sm font-semibold text-heading">
+      <label className="text-base font-medium">
         Email
         <input
-          name="email"
+          id="inquiry-email" name="email"
           type="email"
           required
           autoComplete="email"
           className={field}
         />
       </label>
-      <label className="text-sm font-semibold text-heading">
+      <label className="text-base font-medium">
         Phone <span className="font-normal text-muted">(optional)</span>
-        <input name="phone" type="tel" autoComplete="tel" className={field} />
+        <input id="inquiry-phone" name="phone" type="tel" autoComplete="tel" className={field} />
       </label>
-      <label className="text-sm font-semibold text-heading">
+      <label className="text-base font-medium">
         Topic
-        <select name="topic" defaultValue={defaultTopic} className={field}>
+        <select id="inquiry-topic" name="topic" defaultValue={defaultTopic} className={field}>
           {inquiryTopics.map((topic) => (
             <option key={topic}>{topic}</option>
           ))}
         </select>
       </label>
-      <label className="text-sm font-semibold text-heading sm:col-span-2">
+      <label className="text-base font-medium sm:col-span-2">
         Message
-        <textarea name="message" required rows={5} className={field} />
+        <textarea id="inquiry-message" name="message" required rows={5} className={field} />
       </label>
 
       {status === "error" && (
@@ -152,7 +152,7 @@ export function ContactForm({
         <button
           type="submit"
           disabled={sending}
-          className={`${buttonClass("lg", "dark")} w-full cursor-pointer disabled:cursor-wait disabled:opacity-70 sm:w-auto`}
+          className={`${buttonClass("lg")} w-full cursor-pointer disabled:cursor-wait disabled:opacity-70 sm:w-auto`}
         >
           {sending ? (
             <>
@@ -161,7 +161,7 @@ export function ContactForm({
             </>
           ) : (
             <>
-              Send Inquiry <Send aria-hidden className="size-4" />
+              Send inquiry <Send aria-hidden className="size-4" />
             </>
           )}
         </button>

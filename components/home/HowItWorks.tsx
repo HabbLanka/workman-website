@@ -4,87 +4,66 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 const steps = [
   {
     title: "Discover",
-    description:
-      "Browse verified trades and pick the skill you need, wherever you are in Sri Lanka.",
-    highlight: "Verified credentials",
-    image: "/images/home/discover-phone.jpg",
-    alt: "Phone showing a map with location pins",
-    position: "50% 40%",
+    text: "Browse the trades and pick the skill you need, wherever you are in Sri Lanka.",
+    image: "/images/film/request.jpg",
+    alt: "A woman at home looking for help on her phone",
+    position: "95% 50%",
+    tone: "bg-sky",
   },
   {
     title: "Connect",
-    description:
-      "Request the job and agree the details directly with a qualified specialist.",
-    highlight: "Direct coordination",
-    image: "/images/services/electrical.jpg",
-    alt: "Two technicians in hard hats clasping hands",
-    position: "50% 35%",
+    text: "Request the job and agree the details directly with a qualified specialist.",
+    image: "/images/film/arrival.jpg",
+    alt: "A homeowner opening the door to a workman carrying his tools",
+    position: "80% 50%",
+    tone: "bg-butter",
   },
   {
-    title: "Get It Done",
-    description:
-      "Professional work completed safely and transparently, with support if you need it.",
-    highlight: "Guaranteed integrity",
-    image: "/images/home/get-it-done.png",
-    alt: "Technicians in a factory handling a metal part",
-    position: "50% 50%",
+    title: "Get it done",
+    text: "The work is completed safely and transparently, with support if you need it.",
+    image: "/images/film/done.jpg",
+    alt: "A homeowner and workman smiling after the job is finished",
+    position: "90% 50%",
+    tone: "bg-brand",
   },
 ];
 
+/** Panels pin under the menu and stack over each other while scrolling. */
 export function HowItWorks() {
   return (
-    <section
-      aria-labelledby="how-heading"
-      className="relative isolate overflow-hidden bg-night"
-    >
-      <div
-        aria-hidden
-        className="absolute -top-40 -right-40 -z-10 size-[560px] rounded-full bg-brand/15 blur-[140px]"
+    <section aria-labelledby="how-heading" className="container-x section-y">
+      <SectionHeading
+        id="how-heading"
+        title="From a leaking tap to a job well done"
+        description="Three steps to skilled local help at your doorstep."
       />
-      <div className="container-x py-20 lg:py-28 xl:px-14">
-        <SectionHeading
-          id="how-heading"
-          theme="dark"
-          label="How It Works"
-          title="Getting help has never been this simple."
-          description="Three easy steps to book skilled local help right at your doorstep."
-        />
-        <ol className="mt-14 grid gap-6 md:grid-cols-3">
-          {steps.map((step, i) => (
-            <li
-              key={step.title}
-              className="reveal group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] transition duration-300 hover:-translate-y-1 hover:border-brand/50"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={step.image}
-                  alt={step.alt}
-                  fill
-                  sizes="(min-width: 768px) 30vw, 92vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  style={{ objectPosition: step.position }}
-                />
-                <span
-                  aria-hidden
-                  className="absolute top-4 left-4 grid size-12 place-items-center rounded-2xl bg-brand font-display text-lg font-extrabold text-night"
-                >
-                  0{i + 1}
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col p-7">
-                <h3 className="text-2xl font-bold text-white">{step.title}</h3>
-                <p className="mt-3 mb-6 text-[15px] leading-7 text-white/80">
-                  {step.description}
-                </p>
-                <p className="mt-auto flex items-center gap-2 text-sm font-semibold text-brand">
-                  <span aria-hidden className="size-1.5 rounded-full bg-brand" />
-                  {step.highlight}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <ol className="mt-14 space-y-4">
+        {steps.map((step, i) => (
+          <li
+            key={step.title}
+            className={`grid overflow-hidden rounded-panel md:sticky md:min-h-[min(34rem,70svh)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] ${step.tone}`}
+            style={{ top: `calc(6.5rem + ${i * 1.25}rem)` }}
+          >
+            <div className="flex flex-col justify-between gap-6 p-6 sm:p-10">
+              <h3 className="text-[clamp(2.4rem,4.6vw,4rem)] leading-none tracking-[-0.045em]">
+                {step.title}
+              </h3>
+              <p className="max-w-sm text-lg leading-7 sm:text-xl sm:leading-8">{step.text}</p>
+            </div>
+            <div className="relative aspect-[4/3] md:aspect-auto">
+              <Image
+                src={step.image}
+                alt={step.alt}
+                fill
+                sizes="(min-width: 768px) 60vw, 94vw"
+                quality={90}
+                className="object-cover"
+                style={{ objectPosition: step.position }}
+              />
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

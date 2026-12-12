@@ -1,4 +1,3 @@
-import { FileText } from "lucide-react";
 import Link from "next/link";
 import type { LegalDocument } from "@/lib/legal";
 import { site } from "@/lib/site";
@@ -20,32 +19,26 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
   return (
     <>
       <PageIntro
-        label="Legal"
         title={doc.title}
         description={doc.summary}
-        image="/images/services/team-meeting.jpg"
-        position="50% 30%"
       >
-        <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-white">
-          <FileText aria-hidden strokeWidth={1.75} className="size-4 text-brand" />
-          Last updated {doc.updated}
-        </p>
+        <p className="text-base font-medium">Last updated {doc.updated}</p>
       </PageIntro>
 
-      <div className="container-x grid gap-12 py-16 lg:grid-cols-[280px_1fr] lg:gap-16 lg:py-24 xl:px-14">
+      <div className="container-x grid gap-12 py-16 lg:grid-cols-[280px_1fr] lg:gap-16 lg:py-24">
         <aside className="lg:sticky lg:top-32 lg:self-start">
-          <nav aria-label="On this page" className="rounded-3xl bg-cream p-6">
-            <p className="text-xs font-bold tracking-[0.18em] text-brand uppercase">
+          <nav aria-label="On this page" className="rounded-[1.5rem] bg-mist p-6">
+            <p className="text-lg font-medium">
               On this page
             </p>
-            <ol className="mt-4 space-y-1 text-sm">
+            <ol className="mt-3 text-base">
               {sections.map((heading, i) => (
                 <li key={heading}>
                   <a
                     href={`#${slug(heading)}`}
-                    className="flex gap-2 rounded-lg px-2 py-1.5 text-muted transition-colors hover:bg-white hover:text-navy"
+                    className="flex gap-2 py-1.5 text-muted underline-offset-4 hover:text-ink hover:underline"
                   >
-                    <span className="w-5 shrink-0 font-semibold text-navy/60">
+                    <span className="w-6 shrink-0">
                       {i + 1}.
                     </span>
                     {heading}
@@ -54,16 +47,16 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
               ))}
             </ol>
           </nav>
-          <nav aria-label="Other policies" className="mt-5 hidden px-2 lg:block">
-            <p className="text-xs font-bold tracking-[0.18em] text-muted uppercase">
+          <nav aria-label="Other policies" className="mt-8 hidden lg:block">
+            <p className="text-lg font-medium">
               Other policies
             </p>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-3 space-y-2 text-base">
               {otherPolicies
                 .filter((p) => p.label !== doc.title)
                 .map((p) => (
                   <li key={p.href}>
-                    <Link href={p.href} className="font-semibold text-navy hover:text-brand">
+                    <Link href={p.href} className="font-medium underline underline-offset-4">
                       {p.label}
                     </Link>
                   </li>
@@ -72,15 +65,14 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
           </nav>
         </aside>
 
-        <article className="max-w-3xl text-base leading-8 text-ink">
-          {doc.sections.map((section, i) => (
+        <article className="max-w-3xl text-lg leading-8">
+          {doc.sections.map((section) => (
             <section
               key={section.heading}
               id={slug(section.heading)}
               className="border-b border-line pb-10 not-first:pt-10"
             >
-              <h2 className="flex gap-3 text-2xl font-extrabold text-heading">
-                <span className="text-brand">{String(i + 1).padStart(2, "0")}</span>
+              <h2 className="text-2xl sm:text-3xl">
                 {section.heading}
               </h2>
               {section.body.map((block, j) =>
@@ -94,7 +86,7 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
                       <li key={item} className="flex gap-3">
                         <span
                           aria-hidden
-                          className="mt-3 size-1.5 shrink-0 rounded-full bg-brand"
+                          className="mt-3 size-2 shrink-0 rounded-full bg-brand"
                         />
                         {item}
                       </li>
@@ -106,13 +98,10 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
           ))}
 
           <section id="contact-us" className="pt-10">
-            <h2 className="flex gap-3 text-2xl font-extrabold text-heading">
-              <span className="text-brand">
-                {String(doc.sections.length + 1).padStart(2, "0")}
-              </span>
+            <h2 className="text-2xl sm:text-3xl">
               Contact Us
             </h2>
-            <div className="mt-5 rounded-3xl bg-night p-7 text-white sm:p-8">
+            <div className="on-dark mt-5 rounded-[1.75rem] bg-ink p-7 text-white sm:p-8">
               <p className="text-white/85">
                 Questions about this policy? Contact {site.legalName}:
               </p>
@@ -122,7 +111,7 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
                   <>
                     <br />
                     Email:{" "}
-                    <a href={`mailto:${site.contactEmail}`} className="font-semibold text-brand underline">
+                    <a href={`mailto:${site.contactEmail}`} className="font-medium text-brand underline">
                       {site.contactEmail}
                     </a>
                   </>
@@ -133,14 +122,14 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
                     Phone:{" "}
                     <a
                       href={`tel:${site.contactPhone.replace(/\s/g, "")}`}
-                      className="font-semibold text-brand underline"
+                      className="font-medium text-brand underline"
                     >
                       {site.contactPhone}
                     </a>
                   </>
                 )}
               </address>
-              <ButtonLink href="/contact" className="mt-6">
+              <ButtonLink href="/contact" variant="brand" className="mt-6">
                 Contact page
               </ButtonLink>
             </div>
@@ -156,17 +145,14 @@ export function PendingLegalPage({ title }: { title: string }) {
   return (
     <>
       <PageIntro
-        label="Legal"
         title={title}
         description="This document is being finalised and will be published soon."
-        image="/images/services/team-meeting.jpg"
-        position="50% 30%"
       />
-      <div className="container-x py-20 text-center xl:px-14">
+      <div className="container-x py-20">
         <p className="text-lg leading-8 text-muted">
           Have a question in the meantime?
         </p>
-        <ButtonLink href="/contact" variant="dark" size="lg" className="mt-6">
+        <ButtonLink href="/contact" size="lg" className="mt-6">
           Contact us
         </ButtonLink>
       </div>

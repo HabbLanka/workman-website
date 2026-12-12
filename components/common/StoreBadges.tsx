@@ -12,31 +12,26 @@ const badges = [
     src: "/images/badges/app-store.png",
     alt: "Download on the App Store",
   },
-];
+].filter((badge) => badge.href);
 
-/** Badges become links as soon as a store URL is set in lib/site.ts. */
+/** Badges appear as soon as a store URL is set in lib/site.ts. */
 export function StoreBadges() {
+  if (!badges.length) {
+    return (
+      <p className="inline-block rounded-full bg-ink px-6 py-4 text-base font-medium text-white">
+        Coming soon to Google Play and the App Store
+      </p>
+    );
+  }
   return (
-    <ul className="flex flex-wrap gap-4 sm:gap-6">
-      {badges.map(({ href, src, alt }) => {
-        const badge = <Image src={src} alt={alt} width={145} height={48} />;
-        return (
-          <li key={src}>
-            {href ? (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block rounded-md transition hover:-translate-y-0.5"
-              >
-                {badge}
-              </a>
-            ) : (
-              <span title="Store link coming soon">{badge}</span>
-            )}
-          </li>
-        );
-      })}
+    <ul className="flex flex-wrap gap-4">
+      {badges.map(({ href, src, alt }) => (
+        <li key={src}>
+          <a href={href} target="_blank" rel="noopener noreferrer" className="block">
+            <Image src={src} alt={alt} width={174} height={58} />
+          </a>
+        </li>
+      ))}
     </ul>
   );
 }

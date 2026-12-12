@@ -18,7 +18,7 @@ const icons: Record<
     shape: (
       <>
         <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
-        <path d="M10 9v6l5.2-3z" fill="var(--color-night)" />
+        <path d="M10 9v6l5.2-3z" fill="var(--color-ink)" />
       </>
     ),
   },
@@ -49,50 +49,29 @@ const icons: Record<
   },
 };
 
-const circle =
-  "grid size-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white";
-
-/** An icon only becomes clickable once its URL is set in lib/site.ts. */
-export function SocialLinks() {
+/** Only networks with a URL in lib/site.ts are shown. */
+export function SocialLinks({ className = "" }: { className?: string }) {
+  const active = (Object.keys(icons) as (keyof typeof icons)[]).filter(
+    (key) => site.socials[key],
+  );
+  if (!active.length) return null;
   return (
-    <ul className="flex gap-2.5">
-      {(Object.keys(icons) as (keyof typeof icons)[]).map((key) => {
-        const { label, shape } = icons[key];
-        const href = site.socials[key];
-        const svg = (
-          <svg
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden
-            className="size-5"
+    <ul className={`flex gap-3 ${className}`}>
+      {active.map((key) => (
+        <li key={key}>
+          <a
+            href={site.socials[key]}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={icons[key].label}
+            className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand hover:text-ink"
           >
-            {shape}
-          </svg>
-        );
-        return (
-          <li key={key}>
-            {href ? (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className={`${circle} transition hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-night`}
-              >
-                {svg}
-              </a>
-            ) : (
-              <span
-                role="img"
-                aria-label={`${label} (coming soon)`}
-                className={circle}
-              >
-                {svg}
-              </span>
-            )}
-          </li>
-        );
-      })}
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-5">
+              {icons[key].shape}
+            </svg>
+          </a>
+        </li>
+      ))}
     </ul>
   );
 }

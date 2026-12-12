@@ -1,87 +1,56 @@
-import { ArrowRight, CircleCheck, HardHat, House } from "lucide-react";
+import Image from "next/image";
 import { ButtonLink } from "@/components/common/ButtonLink";
-import { SectionHeading } from "@/components/common/SectionHeading";
+import { inquiryHref, PROVIDER_TOPIC } from "@/lib/content";
 
 const audiences = [
   {
-    title: "For Customers",
-    icon: House,
-    href: "/#download",
-    cta: "Get the App",
-    dark: false,
-    description:
-      "Find the right skills for your everyday needs. WorkMan connects you with trusted local professionals.",
-    benefits: [
-      "Verified trade credentials and skills",
-      "Punctual, professional household support",
-      "Consistent service standards across regions",
-    ],
+    title: "Need a job done?",
+    text: "Verified skills, punctual help and the same standard of service in every region.",
+    href: "/contact#inquiry",
+    cta: "Request a workman",
+    variant: "white",
+    image: "/images/film/done.jpg",
+    position: "45% 50%",
   },
   {
-    title: "For Service Providers",
-    icon: HardHat,
-    href: "/contact?service=Become%20a%20service%20provider#inquiry",
-    cta: "Join as a Workman",
-    dark: true,
-    description:
-      "Put your skills to work, showcase your experience and discover new opportunities near you.",
-    benefits: [
-      "Direct exposure to homeowners and businesses",
-      "Recognition for proven skills and experience",
-      "A supportive, verified professional network",
-    ],
+    title: "Have a trade?",
+    text: "Get in front of homeowners and businesses, and be recognised for your skill and experience.",
+    href: inquiryHref(PROVIDER_TOPIC),
+    cta: "Join as a workman",
+    variant: "brand",
+    image: "/images/film/workman.jpg",
+    position: "58% 30%",
   },
-];
+] as const;
 
 export function AudienceSection() {
   return (
-    <section aria-labelledby="audience-heading" className="container-x py-20 lg:py-28 xl:px-14">
-      <SectionHeading
-        id="audience-heading"
-        align="center"
-        label="Who It's For"
-        title="Built for both sides of the job."
-      />
-      <div className="mt-12 grid gap-6 md:grid-cols-2">
-        {audiences.map(({ icon: Icon, ...audience }) => (
-          <article
-            key={audience.title}
-            className={`reveal flex flex-col items-start rounded-[2rem] p-8 sm:p-10 ${audience.dark ? "bg-night text-white" : "bg-cream"}`}
-          >
-            <span
-              className={`grid size-16 place-items-center rounded-2xl ${audience.dark ? "bg-brand" : "bg-white shadow-sm"}`}
-            >
-              <Icon
-                aria-hidden
-                strokeWidth={1.75}
-                className={`size-8 ${audience.dark ? "text-night" : "text-brand"}`}
-              />
-            </span>
-            <h3 className={`mt-7 text-3xl font-extrabold ${audience.dark ? "text-white" : "text-heading"}`}>
-              {audience.title}
-            </h3>
-            <p className={`mt-4 max-w-md text-base leading-7 sm:text-lg ${audience.dark ? "text-white/80" : "text-muted"}`}>
-              {audience.description}
-            </p>
-            <ul className="mt-7 mb-9 space-y-3">
-              {audience.benefits.map((benefit) => (
-                <li key={benefit} className="flex items-start gap-3 text-[15px] leading-6">
-                  <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
-                  {benefit}
-                </li>
-              ))}
-            </ul>
-            <ButtonLink
-              href={audience.href}
-              size="lg"
-              variant={audience.dark ? "primary" : "dark"}
-              className="mt-auto"
-            >
-              {audience.cta} <ArrowRight aria-hidden className="size-5" />
+    <div className="on-dark mx-(--inset) grid gap-(--inset) lg:grid-cols-2">
+      {audiences.map((a) => (
+        <section
+          key={a.title}
+          aria-label={a.title}
+          className="drift relative isolate flex min-h-[560px] items-end overflow-hidden rounded-panel bg-ink text-white lg:min-h-[720px]"
+        >
+          <Image
+            src={a.image}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            quality={90}
+            className="-z-20 object-cover"
+            style={{ objectPosition: a.position }}
+          />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/40 via-45% to-ink/0" />
+          <div className="p-6 sm:p-10 lg:p-12">
+            <h2 className="title-lg">{a.title}</h2>
+            <p className="mt-5 mb-8 max-w-md text-lg leading-7 text-white/90">{a.text}</p>
+            <ButtonLink href={a.href} size="lg" variant={a.variant}>
+              {a.cta}
             </ButtonLink>
-          </article>
-        ))}
-      </div>
-    </section>
+          </div>
+        </section>
+      ))}
+    </div>
   );
 }

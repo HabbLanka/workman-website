@@ -1,5 +1,6 @@
-import { AboutSection } from "@/components/home/AboutSection";
-import { Categories } from "@/components/home/Categories";
+import { About } from "@/components/home/About";
+import { Statement } from "@/components/home/Statement";
+import { Trades } from "@/components/home/Trades";
 import { DownloadSection } from "@/components/home/DownloadSection";
 import { FAQ } from "@/components/home/FAQ";
 import { Hero } from "@/components/home/Hero";
@@ -14,9 +15,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Categories />
-      <AboutSection />
+      <Statement />
+      <Trades />
       <HowItWorks />
+      <About />
       <AudienceSection />
       <DownloadSection />
       <FAQ />

@@ -1,59 +1,45 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Eyebrow } from "./SectionHeading";
 
-/** Dark photo banner that opens every inner page. */
+/** Opens every inner page: oversized title, then a wide film still. */
 export function PageIntro({
-  label,
   title,
-  accent,
   description,
-  image = "/images/home/hero-team.png",
-  position = "50% 40%",
+  image,
+  alt = "",
+  position = "50% 50%",
   children,
 }: {
-  label: string;
   title: string;
-  accent?: string;
   description: string;
   image?: string;
+  alt?: string;
   position?: string;
   children?: ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-night">
-      <Image
-        src={image}
-        alt=""
-        fill
-        preload
-        sizes="100vw"
-        quality={80}
-        className="-z-20 object-cover opacity-45"
-        style={{ objectPosition: position }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-linear-to-r from-night via-night/85 to-night/30"
-      />
-      <div className="container-x py-20 sm:py-24 lg:py-28 xl:px-14">
-        <div className="max-w-3xl">
-          <Eyebrow>{label}</Eyebrow>
-          <h1 className="mt-5 text-4xl leading-[1.08] font-extrabold text-balance text-white sm:text-5xl lg:text-6xl">
-            {title}
-            {accent && (
-              <>
-                {" "}
-                <span className="text-brand">{accent}</span>
-              </>
-            )}
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-white/85 sm:text-lg">
-            {description}
-          </p>
-          {children && <div className="mt-8">{children}</div>}
+    <section className="pt-36 sm:pt-44">
+      <div className="container-x grid gap-8 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+        <h1 className="title-xl max-w-5xl">{title}</h1>
+        <div>
+          <p className="max-w-md text-lg leading-7 text-muted sm:text-xl sm:leading-8">{description}</p>
+          {children && <div className="mt-6">{children}</div>}
         </div>
       </div>
+      {image && (
+        <div className="panel drift relative mt-12 h-[62vw] max-h-[720px] min-h-72 sm:mt-16 lg:h-[46vw]">
+          <Image
+            src={image}
+            alt={alt}
+            fill
+            preload
+            sizes="100vw"
+            quality={90}
+            className="object-cover"
+            style={{ objectPosition: position }}
+          />
+        </div>
+      )}
     </section>
   );
 }

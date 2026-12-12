@@ -1,108 +1,141 @@
-
 @import "tailwindcss";
 
 @theme inline {
-  /* Primary Colour - Orange */
   --color-brand: #ff8c00;
-  --color-brand-hover: #e67e00;
+  --color-ember: #c75b00;
+  --color-ink: #10202f;
+  --color-muted: #56626d;
+  --color-line: #e6e6e3;
+  --color-mist: #f5f5f3;
 
-  /* Secondary Colour - White & Light Grey */
-  --color-surface: #ffffff;
-  --color-cream: #f5f5f5;
+  /* Tints behind the trade illustrations */
+  --color-peach: #ffe2bd;
+  --color-butter: #ffeda6;
+  --color-sky: #c9e3f5;
+  --color-leaf: #d9e8bf;
 
-  /* Navy Blue & Dark Navy */
-  --color-navy: #142b46;
-  --color-heading: #142b46;
-  --color-ink: #142b46;
-  --color-night: #0b1b30;
-
-  /* Supporting Colours */
-  --color-muted: #475569;
-  --color-line: #e2e8f0;
-  --color-outline: #94a3b8;
-
-  /* Fonts */
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
+  --radius-panel: var(--panel-radius);
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Desktop zoom and navigation height */
 :root {
-  --zoom: 1;
-  --nav-height: 72px;
-}
-
-@media (width >= 64rem) {
-  :root {
-    --zoom: 0.9;
-    --nav-height: 88px;
-  }
-
-  html {
-    zoom: var(--zoom);
-  }
+  /* gap between the window edge and full-width panels */
+  --inset: clamp(0.5rem, 1vw, 1rem);
+  --panel-radius: clamp(1.5rem, 2.4vw, 2.25rem);
 }
 
 @layer base {
-  /* Main page colours */
-  body {
-    background: var(--color-surface);
-    color: var(--color-ink);
+  html {
+    scroll-padding-top: 7rem;
   }
 
-  /* Headings (layered so utility classes like text-white take precedence) */
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    color: var(--color-heading);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    text-wrap: balance;
   }
 
-  /* Focus indicator */
+  h3 {
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-brand);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
 
-  /* Anchored sections must clear the sticky navbar */
-  [id] {
-    scroll-margin-top: 100px;
+  .on-dark :focus-visible {
+    outline-color: #fff;
   }
 }
 
-/* Container utility */
 @utility container-x {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1360px;
   margin-inline: auto;
-  padding-inline: 1rem;
-
-  @media (width >= 40rem) {
-    padding-inline: 1.5rem;
-  }
-
-  @media (width >= 80rem) {
-    padding-inline: 2.75rem;
-  }
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
-/* Scroll reveal animation */
+@utility section-y {
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+/* Rounded panel that nearly touches the window edges */
+@utility panel {
+  margin-inline: var(--inset);
+  border-radius: var(--panel-radius);
+  overflow: hidden;
+}
+
+@utility title-xl {
+  font-size: clamp(2.9rem, 7.4vw, 7rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+
+@utility title-lg {
+  font-size: clamp(2.3rem, 5vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+@utility glass {
+  background: rgb(16 32 47 / 0.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid rgb(255 255 255 / 0.18);
+}
+
+/* White-background illustrations sit directly on a tint */
+@utility on-tint {
+  mix-blend-mode: multiply;
+}
+
+/* Text that darkens as it is read; plain ink where unsupported */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 
   @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear backwards;
+    .read-along {
+      color: transparent;
+      background: linear-gradient(90deg, var(--color-ink) 50%, #8b959e 50%) 100% 0 / 200% 100%;
+      background-clip: text;
+      -webkit-box-decoration-break: slice;
+      box-decoration-break: slice;
+      animation: read-along linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 30%;
+      animation-range: entry 60% cover 52%;
+    }
+
+    .rise {
+      animation: rise var(--ease-out-soft) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .drift img {
+      animation: drift linear both;
+      animation-timeline: view();
     }
   }
 }
 
-/* Accessibility: reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -112,10 +145,23 @@
   }
 }
 
-/* Reveal animation */
-@keyframes reveal {
+@keyframes read-along {
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes rise {
   from {
-    opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(56px);
+  }
+}
+
+@keyframes drift {
+  from {
+    scale: 1.14;
+  }
+  to {
+    scale: 1;
   }
 }
