@@ -12,9 +12,9 @@ const field =
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-/** Reads ?service= so "Learn More" links arrive with the topic selected. */
+/** Reads ?topic= so links can arrive with the topic selected. */
 export function PrefilledContactForm() {
-  const requested = useSearchParams().get("service");
+  const requested = useSearchParams().get("topic");
   const topic = inquiryTopics.find((t) => t === requested);
   return <ContactForm key={topic} defaultTopic={topic} />;
 }
@@ -71,7 +71,7 @@ export function ContactForm({
           <CircleCheck aria-hidden className="size-12" />
         </span>
         <h3 className="mt-5 text-3xl">
-          Thank you. Your inquiry is on its way.
+          Thank you. Your message is on its way.
         </h3>
         <p className="mt-3 text-lg">
           Our team will get back to you as soon as possible.
@@ -81,7 +81,7 @@ export function ContactForm({
           onClick={() => setStatus("idle")}
           className={`${buttonClass("md")} mt-6 cursor-pointer`}
         >
-          Send another inquiry
+          Send another message
         </button>
       </div>
     );
@@ -138,7 +138,7 @@ export function ContactForm({
         >
           <CircleAlert aria-hidden className="mt-0.5 size-5 shrink-0" />
           <span>
-            Sorry, your inquiry couldn&apos;t be sent{error ? ` (${error})` : ""}.
+            Sorry, your message couldn&apos;t be sent{error ? ` (${error})` : ""}.
             Please try again, or email us at{" "}
             <a href={`mailto:${site.contactEmail}`} className="font-semibold underline">
               {site.contactEmail}
@@ -161,7 +161,7 @@ export function ContactForm({
             </>
           ) : (
             <>
-              Send inquiry <Send aria-hidden className="size-4" />
+              Send message <Send aria-hidden className="size-4" />
             </>
           )}
         </button>

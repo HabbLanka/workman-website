@@ -7,13 +7,12 @@ export const site = {
   url: "https://workman.lk",
   title: "WorkMan – Sri Lanka's On-Demand Skilled Services Platform",
   description:
-    "Find trusted local skills and connect with verified service professionals across Sri Lanka with WorkMan.",
+    "WorkMan is two mobile apps for Sri Lanka: one for customers who need a verified tradesperson, one for the tradespeople themselves. Coming soon to Google Play and the App Store.",
   tagline:
     "Engineered with hospitality and dignity for Sri Lankan craftspeople.",
   legalName: "Workman Digital Solutions Lanka (Pvt) Ltd",
   address:
     "No. 217, Alankulai Road, Sandilipay, Jaffna 40000, Sri Lanka.",
-  copyrightYear: 2025,
   contactEmail: "info@workman.lk",
   contactPhone: "",
   /**
@@ -26,7 +25,22 @@ export const site = {
   web3formsKeys: [
     "58c8c1f8-7c34-4602-9211-1b385f6004e8", // workman.habb@gmail.com
   ],
-  stores: { googlePlay: "", appStore: "" },
+  /**
+   * The two mobile apps. Paste a store URL when an app is published: its
+   * "Coming soon" label turns into a download badge everywhere on the site.
+   */
+  apps: {
+    customer: {
+      name: "WorkMan",
+      audience: "For customers",
+      stores: { googlePlay: "", appStore: "" },
+    },
+    provider: {
+      name: "WorkMan Provider",
+      audience: "For tradespeople",
+      stores: { googlePlay: "", appStore: "" },
+    },
+  },
   socials: {
     facebook: "",
     youtube: "",
@@ -36,11 +50,12 @@ export const site = {
   },
 };
 
+export type AppId = keyof typeof site.apps;
+
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
-  
   { label: "News", href: "/news" },
   { label: "Contact", href: "/contact" },
 ];
@@ -49,6 +64,7 @@ export const footerColumns = [
   {
     title: "Platform",
     links: [
+      { label: "The apps", href: "/#apps" },
       { label: "Services", href: "/services" },
       { label: "About Us", href: "/about" },
       { label: "Leadership", href: "/our-team#leadership" },

@@ -47,7 +47,7 @@ export default function OurTeamPage() {
         <SectionHeading
           id="teams-heading"
           title="Skills that work together"
-          description="Behind every booking is a team making sure the right person arrives, does great work and gets paid fairly."
+          description="Behind the apps is a team making sure the right person arrives, does great work and gets paid fairly."
         />
         <PointList items={teams} />
       </section>

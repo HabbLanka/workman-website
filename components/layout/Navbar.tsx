@@ -49,8 +49,8 @@ export function Navbar() {
             ))}
           </ul>
 
-          <ButtonLink href="/contact#inquiry" className="max-lg:hidden">
-            Request a workman
+          <ButtonLink href="/#apps" className="max-lg:hidden">
+            Get the apps
           </ButtonLink>
 
           <button
@@ -85,13 +85,13 @@ export function Navbar() {
             ))}
           </ul>
           <ButtonLink
-            href="/contact#inquiry"
+            href="/#apps"
             onClick={close}
             size="lg"
             variant="brand"
             className="mt-6 w-full"
           >
-            Request a workman
+            Get the apps
           </ButtonLink>
         </div>
       </nav>

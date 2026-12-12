@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Services",
-  "Explore home repairs, carpentry, electrical, plumbing, painting, cleaning and gardening services available through WorkMan in Sri Lanka.",
+  "The carpentry, plumbing, electrical, painting, maintenance, cleaning, gardening and handyman services coming to the WorkMan app in Sri Lanka.",
   "/services",
 );
 
@@ -14,8 +14,8 @@ export default function ServicesPage() {
   return (
     <>
       <PageIntro
-        title="Skilled hands, reliable solutions"
-        description="From everyday home repairs to professional trade work, find the skills that make life easier."
+        title="Eight trades, one app"
+        description="From everyday repairs to professional trade work, these are the services you will be able to book in the WorkMan app."
         image="/images/scenes/electrical.jpg"
         alt="An electrician working on a distribution board"
         position="50% 40%"

@@ -38,7 +38,7 @@ export default function NewsPage() {
     <>
       <PageIntro
         title="News and guides"
-        description="Launch news, new service areas and partner updates will appear here first. In the meantime, these short guides help you get the most from skilled services."
+        description="App releases, new service areas and partner updates will appear here first. In the meantime, these short guides will help you get ready."
       />
 
       <section aria-label="Guides" className="container-x section-y">

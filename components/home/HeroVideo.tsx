@@ -47,7 +47,7 @@ export function HeroVideo() {
     <>
       <video
         ref={ref}
-        className="absolute inset-x-0 top-0 -z-20 h-[60%] w-full bg-[url(/videos/hero-poster-mobile.jpg)] bg-cover bg-center object-cover md:h-full md:bg-[url(/videos/hero-poster.jpg)]"
+        className="absolute inset-x-0 top-0 -z-20 h-[75%] w-full bg-[url(/videos/hero-poster-mobile.jpg)] bg-cover bg-center object-cover md:h-full md:bg-[url(/videos/hero-poster.jpg)]"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         muted

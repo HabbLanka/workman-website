@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "About Us",
-  "WorkMan bridges the gap between people seeking trusted skilled help and Sri Lanka's dedicated tradespeople.",
+  "WorkMan is building two mobile apps that bridge the gap between people seeking trusted skilled help and Sri Lanka's dedicated tradespeople.",
   "/about",
 );
 
@@ -40,7 +40,7 @@ const milestones = [
   },
   {
     title: "Our answer",
-    text: "A platform that verifies skills, makes pricing clear and connects customers directly with the right workman nearby.",
+    text: "Two mobile apps, one for customers and one for tradespeople, that verify skills, make pricing clear and connect people directly with the right workman nearby.",
   },
   {
     title: "Our goal",
@@ -53,7 +53,7 @@ export default function AboutPage() {
     <>
       <PageIntro
         title="Dignity for skilled work, confidence for every home"
-        description="We are building a platform that turns essential manual work into recognised, formal professions through verification, technology and trust."
+        description="We are building two mobile apps that turn essential manual work into recognised, formal professions through verification, technology and trust."
         image="/images/scenes/town.jpg"
         alt="A coastal road running between homes and palm trees in Sri Lanka"
         position="55% 60%"

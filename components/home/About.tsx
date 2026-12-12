@@ -3,14 +3,14 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/common/ButtonLink";
 
 const points = [
-  { icon: BadgeCheck, text: "Every workman's identity and skills are checked" },
+  { icon: BadgeCheck, text: "Every workman's identity and skills checked, to NVQ-aligned standards" },
   { icon: ReceiptText, text: "Clear pricing agreed before work begins" },
   { icon: LifeBuoy, text: "Support from our team if anything goes wrong" },
 ];
 
 export function About({ showLink = true }: { showLink?: boolean }) {
   return (
-    <section id="about" aria-labelledby="about-heading" className="container-x pb-[clamp(5rem,10vw,9rem)]">
+    <section id="about" aria-labelledby="about-heading" className="container-x pb-[clamp(3rem,6vw,6rem)]">
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="drift relative aspect-[3/2] overflow-hidden rounded-panel lg:aspect-auto lg:min-h-[33rem]">
           <Image

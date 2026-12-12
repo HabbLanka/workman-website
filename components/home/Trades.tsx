@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/common/ButtonLink";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { services } from "@/lib/content";
 
-/** Mosaic position for each trade; trades with a film still use it full-bleed. */
+/** Mosaic position for each trade; trades with a photo use it full-bleed. */
 const tiles: Record<string, { span: string; photo?: string; position?: string }> = {
   handyman: { span: "col-span-2 lg:row-span-2" },
   electrical: { span: "col-span-2", photo: "/images/scenes/electrical.jpg", position: "50% 42%" },
@@ -13,7 +13,8 @@ const tiles: Record<string, { span: string; photo?: string; position?: string }>
   painting: { span: "" },
   cleaning: { span: "" },
   gardening: { span: "" },
-  plumbing: { span: "col-span-2", photo: "/images/scenes/plumbing.jpg", position: "50% 55%" },
+  maintenance: { span: "" },
+  plumbing: { span: "" },
 };
 
 export function Trades() {
@@ -21,8 +22,8 @@ export function Trades() {
     <section id="trades" aria-labelledby="trades-heading" className="container-x">
       <SectionHeading
         id="trades-heading"
-        title="What do you need help with?"
-        description="Vetted trade specialists for the jobs around your home and business. Not sure who you need? Describe the job and we'll point you to the right workman."
+        title="Help for every corner of the home"
+        description="These are the services customers will be able to book in the WorkMan app, and the trades we are looking for in WorkMan Provider."
       >
         <ButtonLink href="/services">All services</ButtonLink>
       </SectionHeading>
@@ -67,13 +68,13 @@ export function Trades() {
                   />
                 )}
                 <span className="flex items-start justify-between gap-3">
-                  <h3 className={large ? "max-w-[10ch] text-3xl sm:text-5xl" : "text-xl sm:text-2xl"}>
+                  <h3 className={large ? "max-w-[10ch] text-3xl sm:text-5xl" : "text-lg sm:text-2xl"}>
                     {large ? service.title : service.short}
                   </h3>
                   <ArrowUpRight
                     aria-hidden
                     strokeWidth={1.5}
-                    className="size-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 sm:size-7"
+                    className={`size-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 sm:size-7 ${span ? "" : "max-sm:hidden"}`}
                   />
                 </span>
               </Link>

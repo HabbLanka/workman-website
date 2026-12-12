@@ -2,6 +2,7 @@
 import {
   Droplets,
   Hammer,
+  House,
   type LucideIcon,
   Paintbrush,
   Sparkles,
@@ -25,20 +26,30 @@ export type Service = {
 export const services: Service[] = [
   {
     id: "handyman",
-    title: "Home Repairs & Handyman",
-    short: "Repairs",
+    title: "Handyman Services",
+    short: "Handyman",
     description:
-      "Small fix-ups, bracket mounting, lock replacements, wall drilling, waterproofing and everyday home maintenance.",
+      "Small fix-ups, bracket mounting, lock replacement, drilling and everyday repairs.",
     image: "/images/services/handyman-icon.jpg",
     tint: "bg-sky",
     icon: Wrench,
+  },
+  {
+    id: "maintenance",
+    title: "Home Maintenance",
+    short: "Maintenance",
+    description:
+      "Routine checks, roof and insulation upkeep, waterproofing and general maintenance.",
+    image: "/images/services/home-maintenance-icon.svg",
+    tint: "bg-leaf",
+    icon: House,
   },
   {
     id: "carpentry",
     title: "Carpentry",
     short: "Carpentry",
     description:
-      "Furniture repairs, cabinetry, structural fitting, wood restoration and joinery.",
+      "Cabinetry, wood restoration, structural fitting and precision joinery.",
     image: "/images/services/carpentry.jpg",
     tint: "bg-peach",
     icon: Hammer,
@@ -48,7 +59,7 @@ export const services: Service[] = [
     title: "Electrical Services",
     short: "Electrical",
     description:
-      "Wiring, breaker inspections, light and fan fittings, and appliance circuits.",
+      "Wiring, breaker inspections, surge protection and appliance circuit installation.",
     image: "/images/services/electrical.jpg",
     tint: "bg-butter",
     icon: Zap,
@@ -58,7 +69,7 @@ export const services: Service[] = [
     title: "Plumbing",
     short: "Plumbing",
     description:
-      "Leak detection, pipe repairs, water fittings and sanitary installation.",
+      "Leak detection, pipe repairs, sanitary installation and water-pressure troubleshooting.",
     image: "/images/services/plumbing.jpg",
     tint: "bg-sky",
     icon: Droplets,
@@ -68,17 +79,17 @@ export const services: Service[] = [
     title: "Painting",
     short: "Painting",
     description:
-      "Interior walls, weather-resistant exteriors, surface preparation and trim.",
+      "Interior and weather-resistant exterior finishes, surface prep and trim detailing.",
     image: "/images/services/painting.jpg",
     tint: "bg-peach",
     icon: Paintbrush,
   },
   {
     id: "cleaning",
-    title: "Cleaning & Maintenance",
+    title: "Cleaning",
     short: "Cleaning",
     description:
-      "Deep cleaning, move-in and post-construction tidy-ups, and upholstery care.",
+      "Deep home cleaning, move-in cleaning, post-construction clean-ups and upholstery care.",
     image: "/images/services/cleaning.jpg",
     tint: "bg-butter",
     icon: Sparkles,
@@ -95,47 +106,47 @@ export const services: Service[] = [
   },
 ];
 
-/** Opens the contact form with the topic already chosen. */
-export const inquiryHref = (topic: string) =>
-  `/contact?service=${encodeURIComponent(topic)}#inquiry`;
-
-export const PROVIDER_TOPIC = "Become a service provider";
-
+/** Topics in the contact form. The site takes questions, never job requests. */
 export const inquiryTopics = [
   "General inquiry",
-  ...services.map((service) => service.title),
-  PROVIDER_TOPIC,
+  "WorkMan app for customers",
+  "WorkMan Provider app for tradespeople",
+  "Partnership or media",
 ];
+
+/** Opens the contact form with the topic already chosen. */
+export const inquiryHref = (topic: string) =>
+  `/contact?topic=${encodeURIComponent(topic)}#inquiry`;
 
 export const faqs = [
   {
-    question: "What is Workman?",
+    question: "What is WorkMan?",
     answer:
-      "Workman is Sri Lanka’s premier skilled-services ecosystem and digital directory designed to bridge the gap between households or enterprises requiring trade expertise and the accredited local tradespeople equipped to fulfill those requirements.",
+      "WorkMan is Sri Lanka's skilled-services platform. It connects households and businesses with verified local tradespeople through two mobile apps: WorkMan for customers and WorkMan Provider for tradespeople.",
   },
   {
-    question: "How does Workman work?",
+    question: "When can I download the apps?",
     answer:
-      "It takes three steps. Discover the trade you need, connect with a qualified specialist to coordinate the work, and get it done with safety and transparency.",
+      "Both apps are in development and will be released on Google Play and the App Store. The download links will appear on this website as soon as they are live.",
   },
   {
-    question: "Who can use Workman?",
+    question: "Can I book a workman on this website?",
     answer:
-      "Households and businesses that need skilled help, and local tradespeople who want to offer their skills and find new opportunities.",
+      "No. This website explains how WorkMan works. Booking will happen in the WorkMan customer app once it is released.",
   },
   {
-    question: "What services are available?",
+    question: "I have a trade. How do I join?",
     answer:
-      "Service categories include carpentry, plumbing, electrical work, painting, home maintenance, cleaning, gardening and handyman services. Availability depends on the confirmed service scope and regional rollout.",
+      "You will register in the WorkMan Provider app with your trade, experience, service area and documents for verification. Until it is released, send us a message and tell us about your work.",
   },
   {
-    question: "How can I become a service provider?",
+    question: "Which services will be available?",
     answer:
-      "Get in touch through the Contact page and tell us your trade, your experience and the area you serve.",
+      "Carpentry, plumbing, electrical, painting, home maintenance, cleaning, gardening and handyman services, depending on your area.",
   },
   {
-    question: "Where is Workman available?",
+    question: "Where will WorkMan be available?",
     answer:
-      "Workman is being built as an island-wide platform for Sri Lanka, with a localized regional rollout. Contact us to ask about your area.",
+      "WorkMan is planned island-wide, opening region by region. Contact us to ask about your area.",
   },
 ];

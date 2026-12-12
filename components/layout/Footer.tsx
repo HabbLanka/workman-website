@@ -45,12 +45,12 @@ export function Footer() {
       </div>
 
       <p className="container-x pt-16 pb-6 text-sm text-white/70">
-        © {site.copyrightYear} {site.legalName}. All rights reserved.
+        © {site.legalName}. All rights reserved.
       </p>
-      {/* oversized wordmark, cropped by the panel's edge */}
+      {/* oversized wordmark, cropped by the panel edge; flex keeps both halves on one line */}
       <p
         aria-hidden
-        className="-mb-[0.2em] text-center text-[23.5vw] leading-[0.9] font-semibold tracking-[-0.07em] whitespace-nowrap select-none"
+        className="-mb-[0.2em] flex justify-center text-[23.5vw] leading-[0.9] font-semibold tracking-[-0.07em] select-none"
       >
         Work<span className="text-brand">Man</span>
       </p>
