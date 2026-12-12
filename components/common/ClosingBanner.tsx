@@ -10,12 +10,12 @@ export function ClosingBanner() {
       className="panel on-dark drift relative isolate mb-(--inset) flex min-h-[560px] items-end bg-ink text-white lg:min-h-[680px]"
     >
       <Image
-        src="/images/film/on-the-way.jpg"
+        src="/images/scenes/on-the-way.jpg"
         alt=""
         fill
         sizes="100vw"
         quality={90}
-        className="-z-20 object-cover object-[68%_50%]"
+        className="-z-20 object-cover object-[30%_40%]"
       />
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/35 to-ink/0" />
       <div className="container-x py-10 sm:py-14">

@@ -8,12 +8,12 @@ import { services } from "@/lib/content";
 /** Mosaic position for each trade; trades with a film still use it full-bleed. */
 const tiles: Record<string, { span: string; photo?: string; position?: string }> = {
   handyman: { span: "col-span-2 lg:row-span-2" },
-  electrical: { span: "col-span-2", photo: "/images/film/electrical.jpg", position: "75% 50%" },
+  electrical: { span: "col-span-2", photo: "/images/scenes/electrical.jpg", position: "50% 42%" },
   carpentry: { span: "" },
   painting: { span: "" },
   cleaning: { span: "" },
   gardening: { span: "" },
-  plumbing: { span: "col-span-2", photo: "/images/film/plumbing.jpg", position: "50% 45%" },
+  plumbing: { span: "col-span-2", photo: "/images/scenes/plumbing.jpg", position: "50% 55%" },
 };
 
 export function Trades() {

@@ -14,22 +14,22 @@ const guides = [
     audience: "For customers",
     title: "Describing your job clearly",
     text: "Note what needs doing, where it is and when you need it. A few photos help a specialist understand the task before arriving.",
-    image: "/images/film/request.jpg",
-    alt: "A homeowner describing a job on her phone",
+    image: "/images/scenes/request.jpg",
+    alt: "A woman describing a job on her phone",
   },
   {
     audience: "For customers",
     title: "Preparing for a service visit",
     text: "Clear the work area, share access instructions and agree the scope before work begins.",
-    image: "/images/film/arrival.jpg",
-    alt: "A homeowner welcoming a workman at the door",
+    image: "/images/scenes/arrival.jpg",
+    alt: "A homeowner talking through the work with a tradesperson",
   },
   {
     audience: "For service providers",
     title: "Showcasing your trade experience",
     text: "Gather your qualifications, examples of past work and the areas you serve so customers can see what you do best.",
-    image: "/images/film/workman.jpg",
-    alt: "A tradesman in his workshop checking his phone",
+    image: "/images/scenes/workman.jpg",
+    alt: "A carpenter holding a wooden frame in his workshop",
   },
 ];
 

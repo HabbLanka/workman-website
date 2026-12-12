@@ -50,7 +50,7 @@ export function Footer() {
       {/* oversized wordmark, cropped by the panel's edge */}
       <p
         aria-hidden
-        className="-mb-[0.2em] text-center text-[23.5vw] leading-[0.9] font-semibold tracking-[-0.07em] select-none"
+        className="-mb-[0.2em] text-center text-[23.5vw] leading-[0.9] font-semibold tracking-[-0.07em] whitespace-nowrap select-none"
       >
         Work<span className="text-brand">Man</span>
       </p>

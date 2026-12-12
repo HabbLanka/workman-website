@@ -16,9 +16,9 @@ export default function ServicesPage() {
       <PageIntro
         title="Skilled hands, reliable solutions"
         description="From everyday home repairs to professional trade work, find the skills that make life easier."
-        image="/images/film/electrical.jpg"
-        alt="An electrician wiring a fuse box"
-        position="72% 50%"
+        image="/images/scenes/electrical.jpg"
+        alt="An electrician working on a distribution board"
+        position="50% 40%"
       />
       <ServiceGrid />
       <HowItWorks />

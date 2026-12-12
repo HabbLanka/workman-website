@@ -54,9 +54,9 @@ export default function AboutPage() {
       <PageIntro
         title="Dignity for skilled work, confidence for every home"
         description="We are building a platform that turns essential manual work into recognised, formal professions through verification, technology and trust."
-        image="/images/film/town.jpg"
-        alt="A Sri Lankan coastal town at dusk, with glowing routes linking homes to workmen"
-        position="64% 50%"
+        image="/images/scenes/town.jpg"
+        alt="A coastal road running between homes and palm trees in Sri Lanka"
+        position="55% 60%"
       />
       <div className="pt-[clamp(5rem,10vw,9rem)]">
         <About showLink={false} />

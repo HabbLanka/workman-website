@@ -9,8 +9,8 @@ const audiences = [
     href: "/contact#inquiry",
     cta: "Request a workman",
     variant: "white",
-    image: "/images/film/done.jpg",
-    position: "45% 50%",
+    image: "/images/scenes/toolbox.jpg",
+    position: "55% 50%",
   },
   {
     title: "Have a trade?",
@@ -18,8 +18,8 @@ const audiences = [
     href: inquiryHref(PROVIDER_TOPIC),
     cta: "Join as a workman",
     variant: "brand",
-    image: "/images/film/workman.jpg",
-    position: "58% 30%",
+    image: "/images/scenes/workman.jpg",
+    position: "36% 20%",
   },
 ] as const;
 
